@@ -26,7 +26,7 @@ segundos = 0.6
 script = ExtResource("Vx7")
 personagem = ExtResource("Vx6")
 face = "pensando"
-texto = "[pensamento]Vazia. Nem o padre está aqui."
+texto = "[pensamento]Vazia. O padre deve estar no castelo, tentando resolver o casamento."
 
 [sub_resource type="Resource" id="V_7"]
 script = ExtResource("Vx9")

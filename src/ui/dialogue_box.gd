@@ -23,7 +23,7 @@ var current_index: int = 0
 const PAUSA_PONTUACAO := {
 	" ": 1.0, ",":1.0,
 	";": 6.0, ":": 6.0,
-	".": 18.0, "!": 14.0, "?": 7.0, "…": 16.0,   
+	".": 14.4, "!": 14.0, "?": 7.0, "…": 16.0,   
 }
 var _escrevendo: bool = false
 var _cursor: float = 0.0        # posição do "cursor" em letras (pode ser fracionária)

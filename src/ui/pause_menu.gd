@@ -2,7 +2,8 @@
 # Menu de pausa: botão ☰ no canto superior direito abre.
 #   Continuar, Salvar, Carregar, Opções, Menu principal
 # Pausa o jogo e o Interpreter (cutscene não anda por trás) e devolve tudo como estava.
-# O botão some quando não faz sentido (menu principal, caldeirão, pausa já aberta).
+# O botão some quando não faz sentido (menu principal, caldeirão, pausa já aberta, diálogo
+# ou opções na tela). Carregar fica desligado se não houver save.
 extends Control
 
 const TAM_BOTAO := Vector2(64, 64)
@@ -14,6 +15,11 @@ var _msg: Label
 var _estava_pausado: bool = false
 var _camada_pai: Node = null          # CanvasLayer original (onde ficam MenuPrincipal e CenaPreparo)
 var _interp_modo: int = Node.PROCESS_MODE_ALWAYS
+var _b_carregar: Button
+## Depois que o diálogo some, espera um pouco antes de mostrar o ☰ (entre duas falas
+## seguidas a caixa fecha e abre: o botão não pisca).
+const ESPERA_POS_DIALOGO: float = 0.4
+var _sem_dialogo: float = 0.0
 
 
 ## Camada própria acima de tudo (HUD, caldeirão, livro, diálogo, fade): a pausa fica por
@@ -70,7 +76,8 @@ func _montar() -> void:
 	col.add_child(PainelMenu.rotulo("Pausa", 32, PainelMenu.COR_BORDA))
 	col.add_child(PainelMenu.botao("Continuar", fechar))
 	col.add_child(PainelMenu.botao("Salvar", _salvar))
-	col.add_child(PainelMenu.botao("Carregar", _carregar))
+	_b_carregar = PainelMenu.botao("Carregar", _carregar)
+	col.add_child(_b_carregar)
 	col.add_child(PainelMenu.botao("Opções", _opcoes))
 	col.add_child(PainelMenu.botao("Menu principal", _menu_principal))
 	_msg = PainelMenu.rotulo("", 20, PainelMenu.COR_SUAVE)
@@ -91,14 +98,26 @@ func _montar() -> void:
 	_botao.add_to_group(UiModal.GRUPO_BOTOES)
 
 
-func _process(_d: float) -> void:
+func _process(d: float) -> void:
+	_sem_dialogo = 0.0 if _dialogo_na_tela() else _sem_dialogo + d
 	if _botao and _botao.is_inside_tree():
 		_botao.visible = _pode_pausar()
+
+## Caixa de diálogo ou de opções aberta.
+func _dialogo_na_tela() -> bool:
+	var c = _camada_pai if _camada_pai else get_parent()
+	for nome in ["DialogBox", "OptionBox"]:
+		var n = c.get_node_or_null(nome) if c else null
+		if n and n.visible:
+			return true
+	return false
 
 ## O botão só aparece no jogo normal (não no menu principal, caldeirão ou com a pausa aberta).
 func _pode_pausar() -> bool:
 	if visible:
 		return false
+	if _sem_dialogo < ESPERA_POS_DIALOGO:
+		return false   # diálogo na tela (ou acabou de fechar)
 	if not get_tree().get_nodes_in_group("cena_livro").is_empty():
 		return false   # livro aberto: o ☰ ficava por cima do fechar do livro
 	var c = _camada_pai if _camada_pai else get_parent()
@@ -119,6 +138,7 @@ func abrir() -> void:
 		_interp_modo = it.process_mode
 		it.process_mode = Node.PROCESS_MODE_DISABLED
 	_msg.text = ""
+	PainelMenu.ligar(_b_carregar, SaveJogo.existe_algum())
 	visible = true
 
 func fechar() -> void:
@@ -135,6 +155,7 @@ func fechar() -> void:
 func _salvar() -> void:
 	var nome := SaveJogo.salvar(gm)
 	_msg.text = "Jogo salvo." if nome != "" else "Não deu para salvar."
+	PainelMenu.ligar(_b_carregar, SaveJogo.existe_algum())
 	if nome != "":
 		Vibrar.media()
 
@@ -159,6 +180,7 @@ func _abrir_painel(p: PainelMenu) -> void:
 	_painel = p
 	add_child(p)
 	p.fechou.connect(func(): _painel = null)
+	p.saves_mudaram.connect(func(): PainelMenu.ligar(_b_carregar, SaveJogo.existe_algum()))
 
 ## Volta ao menu principal: recarrega o jogo do zero (o que não foi salvo se perde).
 func _menu_principal() -> void:

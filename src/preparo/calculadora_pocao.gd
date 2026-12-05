@@ -2,14 +2,16 @@
 # calculadora_pocao.gd
 # Fase 1 — Diagnóstico por ingrediente (Q, T_max, T_min, duração)
 # Fase 2 — Aproveitamento a_i ∈ [0,1] de cada ingrediente
-# Matriz  — A = B_n · … · B_1,  com B_i = a_i·A_i + (1 − a_i)·I
+# Matriz  — A = B_n · … · B_1,  com B_i = a_i·A_i + (1 − a_i)·I   (6x6 homogênea, ver ItemData.A)
 # =============================================================================
 class_name CalculadoraPocao
 extends RefCounted
 
 ## 2·ln(99): distância (em unidades de R·x) entre a = 0.99 e a = 0.01 na logística.
 const K_LOGISTICA: float = 9.189587
-const N: int = 5
+## Matrizes 6x6 homogêneas: p = (O, C, E, A, N, 1). Ver ItemData.A.
+const N: int = 6
+const TRACOS_N: int = 5
 
 # =============================================================================
 # ENTRADA — cálculo principal
@@ -314,7 +316,8 @@ static func criar_pocao(resultado: Dictionary, id: String, nome: String) -> Item
 	pocao.id = id
 	pocao.nome = nome
 	var A_tipada: Array[PackedFloat32Array] = []
-	for linha in resultado.get("A", identidade()):
+	var A_res: Array = homogenea(resultado.get("A", identidade()))
+	for linha in (A_res if not A_res.is_empty() else identidade()):
 		A_tipada.append(PackedFloat32Array(linha))
 	pocao.A = A_tipada
 	# comércio: poção dá trabalho para fazer e há poucas no mundo
@@ -444,7 +447,9 @@ static func atributos_da_pocao(diagnosticos: Array) -> Dictionary:
 	return out
 
 # =============================================================================
-# MATRIZES 5x5 (Array de 5 linhas PackedFloat32Array)
+# MATRIZES 6x6 homogêneas (Array de 6 linhas PackedFloat32Array).
+# Bloco 5x5 de cima = mistura dos traços; 6ª coluna = empurrão b; 6ª linha = (0 … 0 1).
+# Na tela só aparece o bloco 5x5 (GradeMatriz); o empurrão tem visual próprio.
 # =============================================================================
 static func identidade() -> Array:
 	var M: Array = []
@@ -455,18 +460,63 @@ static func identidade() -> Array:
 		M.append(linha)
 	return M
 
-## Matriz A do item, ou identidade se o item não existir / estiver malformado.
+## Matriz A do item (6x6), ou identidade se o item não existir / estiver malformado.
+## Uma 5x5 antiga (save velho, poção nomeada antes) vira 6x6 com empurrão 0.
 static func matriz_do_item(item: ItemData) -> Array:
 	if item == null:
 		return identidade()
-	if item.A.size() != N:
-		push_warning("[CalculadoraPocao] Matriz de '%s' não é 5x5, usando identidade" % item.id)
+	var M := homogenea(item.A)
+	if M.is_empty():
+		push_warning("[CalculadoraPocao] Matriz de '%s' não é 6x6 nem 5x5, usando identidade" % item.id)
 		return identidade()
-	for linha in item.A:
-		if linha.size() != N:
-			push_warning("[CalculadoraPocao] Matriz de '%s' não é 5x5, usando identidade" % item.id)
-			return identidade()
-	return item.A
+	return M
+
+## A como 6x6: 6x6 passa direto; 5x5 ganha a 6ª coluna 0 e a 6ª linha (0 … 0 1).
+## Tamanho errado = [] (quem chama decide).
+static func homogenea(A: Array) -> Array:
+	if A.size() == N:
+		for linha in A:
+			if linha.size() != N:
+				return []
+		return A
+	if A.size() == TRACOS_N:
+		var M: Array = []
+		for i in TRACOS_N:
+			if A[i].size() != TRACOS_N:
+				return []
+			var linha := PackedFloat32Array()
+			linha.resize(N)
+			for j in TRACOS_N:
+				linha[j] = float(A[i][j])
+			M.append(linha)
+		var ultima := PackedFloat32Array()
+		ultima.resize(N)
+		ultima[N - 1] = 1.0
+		M.append(ultima)
+		return M
+	return []
+
+## Empurrão b (6ª coluna, linhas O..N).
+static func empurrao(A: Array) -> Array:
+	var M := homogenea(A)
+	var b: Array = []
+	for i in TRACOS_N:
+		b.append(float(M[i][N - 1]) if not M.is_empty() else 0.0)
+	return b
+
+## A tem empurrão (b ≠ 0) ou 6ª linha diferente de (0 … 0 1)? Poções desse tipo são uma categoria à parte.
+static func tem_empurrao(A: Array, tol: float = 0.0005) -> bool:
+	var M := homogenea(A)
+	if M.is_empty():
+		return false
+	for i in N:
+		var v: float = float(M[i][N - 1]) - (1.0 if i == N - 1 else 0.0)
+		if absf(v) > tol:
+			return true
+	for j in TRACOS_N:
+		if absf(float(M[N - 1][j])) > tol:
+			return true
+	return false
 
 ## Dose do ingrediente = a^EXPOENTE_DOSE. Com 2 (a²), mal cozido pesa bem menos: k ingredientes
 ## valem ~M^(k·a²) em vez de ~M^(k·a) (4 a 0,75 = 2,25 bons, não 3). 1 = linear (antigo).
@@ -474,6 +524,7 @@ const EXPOENTE_DOSE: float = 1.0
 
 ## B = d·A + (1 − d)·I, com d = a^EXPOENTE_DOSE (a dose do ingrediente).
 static func interpolar(A: Array, a: float) -> Array:
+	A = homogenea(A) if not homogenea(A).is_empty() else identidade()
 	a = pow(clampf(a, 0.0, 1.0), EXPOENTE_DOSE)
 	var B: Array = []
 	for i in N:
@@ -486,6 +537,8 @@ static func interpolar(A: Array, a: float) -> Array:
 
 ## X · Y
 static func multiplicar(X: Array, Y: Array) -> Array:
+	X = homogenea(X) if not homogenea(X).is_empty() else identidade()
+	Y = homogenea(Y) if not homogenea(Y).is_empty() else identidade()
 	var M: Array = []
 	for i in N:
 		var linha := PackedFloat32Array()

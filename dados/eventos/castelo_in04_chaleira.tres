@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E1"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="E2"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_preparo.gd" id="E3"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E4"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E5"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E6"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E1")
+personagem = ExtResource("E0")
+pergunta = "(Uso a chaleira da velha?)"
+opcoes = Array[String](["Preparar uma poção.", "Agora não."])
+labels = Array[String](["preparar", "fim"])
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E2")
+nome = "preparar"
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E3")
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E2")
+nome = "fim"
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E5")
+comandos = Array[ExtResource("E4")]([SubResource("N_1"), SubResource("N_2"), SubResource("N_3"), SubResource("N_4")])
+
+[resource]
+script = ExtResource("E6")
+id = "castelo_in04_chaleira"
+paginas = Array[ExtResource("E5")]([SubResource("N_5")])

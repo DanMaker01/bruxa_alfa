@@ -135,7 +135,7 @@ def matriz_tres(txt):
     if not m:
         return identidade()
     linhas = re.findall(r"PackedFloat32Array\(([^)]*)\)", m.group(1))
-    return [[float(x) for x in l.split(",")] for l in linhas]
+    return homogenea([[float(x) for x in l.split(",")] for l in linhas])
 
 
 def campo(txt, nome, padrao=None, tipo=float):
@@ -204,8 +204,32 @@ def carregar_catalogo():
 # =============================================================================
 # MATRIZES
 # =============================================================================
-def identidade(n=5):
+# Matrizes 6x6 homogêneas (como o jogo): p = (O, C, E, A, N, 1), p' = A·p.
+# Bloco 5x5 = mistura dos traços; 6ª coluna = empurrão b; 6ª linha = (0 … 0 1).
+N = 6
+
+
+def identidade(n=N):
     return [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+
+
+def homogenea(A):
+    """5x5 antiga vira 6x6 com b = 0; 6x6 passa direto; outro tamanho = identidade."""
+    if len(A) == N and all(len(l) == N for l in A):
+        return [list(map(float, l)) for l in A]
+    if len(A) == 5 and all(len(l) == 5 for l in A):
+        return [list(map(float, l)) + [0.0] for l in A] + [[0.0] * 5 + [1.0]]
+    return identidade()
+
+
+def empurrao(A):
+    return [A[i][N - 1] for i in range(5)]
+
+
+def tem_empurrao(A, tol=0.0005):
+    A = homogenea(A)
+    return any(abs(A[i][N - 1]) > tol for i in range(5)) or any(abs(A[N - 1][j]) > tol for j in range(5)) \
+        or abs(A[N - 1][N - 1] - 1.0) > tol
 
 
 def mult(X, Y):
@@ -229,13 +253,13 @@ _cache_cis = {}
 
 def matriz_item(it):
     if not CISALHAMENTO:
-        return it["A"]
+        return homogenea(it["A"])
     chave = (it.get("id", ""), CISALHAMENTO_SIGMA, CISALHAMENTO_MAX)
     if chave not in _cache_cis:
         import hashlib
         rng = random.Random(int(hashlib.md5(str(chave[0]).encode()).hexdigest(), 16))
-        M = [linha[:] for linha in it["A"]]
-        for i in range(5):
+        M = [linha[:] for linha in homogenea(it["A"])]
+        for i in range(5):            # ruído só no bloco 5x5 dos traços
             for j in range(5):
                 if i != j:
                     r = rng.gauss(0.0, CISALHAMENTO_SIGMA)
@@ -269,11 +293,21 @@ def ajustar_catalogo_ao_ruido(itens, receitas, cat):
 
 def interpolar(A, a):
     a = max(0.0, min(1.0, a)) ** EXPOENTE_DOSE
-    return [[a * A[i][j] + (1 - a) * (1.0 if i == j else 0.0) for j in range(5)] for i in range(5)]
+    A = homogenea(A)
+    return [[a * A[i][j] + (1 - a) * (1.0 if i == j else 0.0) for j in range(N)] for i in range(N)]
 
 
 def distancia(A, B):
-    return math.sqrt(sum((A[i][j] - B[i][j]) ** 2 for i in range(5) for j in range(5)))
+    A, B = homogenea(A), homogenea(B)
+    return math.sqrt(sum((A[i][j] - B[i][j]) ** 2 for i in range(N) for j in range(N)))
+
+
+def aplicar(A, p):
+    """p' = A·(p, 1), dividido pela 6ª coordenada (projetiva); sem borda."""
+    A = homogenea(A)
+    u = list(p) + [1.0]
+    w = sum(A[N - 1][j] * u[j] for j in range(N)) or 1e-4
+    return [sum(A[i][j] * u[j] for j in range(N)) / w for i in range(5)]
 
 
 # =============================================================================

@@ -20,10 +20,12 @@ func _cena():
 		push_warning("[ControlePreparo] CenaPreparo não encontrada")
 	return cena
 
-func abrir() -> void:
+## visual: {"Caldeirao": SpriteFrames, "CaldeiraoBase": SpriteFrames}; null/ausente = o desenho de sempre.
+func abrir(visual: Dictionary = {}) -> void:
 	var cena = _cena()
 	if not cena:
 		return
+	_trocar_visual(cena, visual)
 	var hud = _hud()
 	if hud and hud.has_method("set_ativo"):
 		_hud_antes = hud.carta_inventario.ativa
@@ -33,6 +35,28 @@ func abrir() -> void:
 	if cena.has_method("iniciar"):
 		cena.iniciar()
 	print("[ControlePreparo] 🧪 preparo aberto")
+
+## Desenhos originais da cena (guardados na primeira troca).
+var _visual_padrao: Dictionary = {}
+
+func _trocar_visual(cena, visual: Dictionary) -> void:
+	for nome in ["Caldeirao", "CaldeiraoBase"]:
+		var s = cena.get_node_or_null("Animações/" + nome)
+		if not (s is AnimatedSprite2D):
+			continue
+		if not _visual_padrao.has(nome):
+			_visual_padrao[nome] = s.sprite_frames
+		var novo = visual.get(nome)
+		var frames: SpriteFrames = novo if novo is SpriteFrames else _visual_padrao[nome]
+		if s.sprite_frames == frames:
+			continue
+		var anim: StringName = s.animation
+		var tocando: bool = s.is_playing()
+		s.sprite_frames = frames
+		if frames and frames.has_animation(anim):
+			s.animation = anim
+		if tocando:
+			s.play()
 
 func fechar(resultado: Dictionary = {}) -> void:
 	var cena = _cena()
@@ -71,7 +95,7 @@ func _aplicar_resultado(resultado: Dictionary) -> void:
 			gm.game_temp.set_var("missao01_pocao_feita", 1.0)
 		# quão longe ficou da Calma Profunda (a bruxa comenta na 1ª poção): 0 = perfeita, 1 = água
 		var A = resultado.get("A", [])
-		if A is Array and A.size() == 5:
+		if A is Array and A.size() >= 5:   # 6x6 homogênea (5x5 antiga também)
 			gm.game_temp.set_var("missao01_pocao_erro", CatalogoPocoes.erro_relativo("Poção da Calma Profunda", A))
 
 ## Entra/sai com fade (roda com o jogo pausado). Ao sair, esconde no fim.

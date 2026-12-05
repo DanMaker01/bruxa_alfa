@@ -6,15 +6,16 @@ extends Resource
 
 @export var nome: String = ""
 @export_multiline var descricao: String = ""
-## Matriz 5x5 (linhas O, C, E, A, N) de referência.
+## Matriz 6x6 homogênea de referência (ver ItemData.A: bloco 5x5 + empurrão b na 6ª coluna).
 # Mesmo hint do ItemData.A (passo 0.0001 no Inspector).
 @export_custom(PROPERTY_HINT_TYPE_STRING, "32:3/1:-10,10,0.0001,or_less,or_greater")
 var A: Array[PackedFloat32Array] = [
-	PackedFloat32Array([1, 0, 0, 0, 0]),
-	PackedFloat32Array([0, 1, 0, 0, 0]),
-	PackedFloat32Array([0, 0, 1, 0, 0]),
-	PackedFloat32Array([0, 0, 0, 1, 0]),
-	PackedFloat32Array([0, 0, 0, 0, 1]),
+	PackedFloat32Array([1, 0, 0, 0, 0, 0]),
+	PackedFloat32Array([0, 1, 0, 0, 0, 0]),
+	PackedFloat32Array([0, 0, 1, 0, 0, 0]),
+	PackedFloat32Array([0, 0, 0, 1, 0, 0]),
+	PackedFloat32Array([0, 0, 0, 0, 1, 0]),
+	PackedFloat32Array([0, 0, 0, 0, 0, 1]),
 ]
 ## Comandos executados quando a poção é usada (ex.: teleporte). Qualquer poção cuja matriz
 ## fique perto de A recebe este nome e, se houver, este efeito (com o aproveitamento mínimo

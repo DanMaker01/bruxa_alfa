@@ -14,18 +14,22 @@ const H_PADRAO: float = 0.25
 @export var icone: Texture2D
 
 @export_group("Poção")
-## Matriz 5x5 (linhas O, C, E, A, N) que o ingrediente aplica na personalidade.
+## Matriz 6x6 homogênea que o ingrediente aplica na personalidade p = (O, C, E, A, N, 1):
+## p' = A·p. O bloco 5x5 de cima mistura os traços; a 6ª coluna (linhas O..N) é o empurrão b
+## (soma fixa em cada traço); a 6ª linha fica (0, 0, 0, 0, 0, 1) (diferente disso = projetiva:
+## o resultado é dividido pela 6ª coordenada). Matrizes 5x5 antigas valem como b = 0.
 # Passo de 0.00001 (5 casas) no Inspector (o padrão do Godot arredonda para 0.001).
 # Hint: "32:3/1:..." = TYPE_PACKED_FLOAT32_ARRAY(32) de TYPE_FLOAT(3) com PROPERTY_HINT_RANGE(1).
 # (precisa ser string literal: a anotação não aceita "%" nem concatenação)
 # Obs.: float32 guarda ~7 dígitos, então 5 casas valem para |valor| < 10.
 @export_custom(PROPERTY_HINT_TYPE_STRING, "32:3/1:-10,10,0.00001,or_less,or_greater")
 var A: Array[PackedFloat32Array] = [
-	PackedFloat32Array([1, 0, 0, 0, 0]),
-	PackedFloat32Array([0, 1, 0, 0, 0]),
-	PackedFloat32Array([0, 0, 1, 0, 0]),
-	PackedFloat32Array([0, 0, 0, 1, 0]),
-	PackedFloat32Array([0, 0, 0, 0, 1]),
+	PackedFloat32Array([1, 0, 0, 0, 0, 0]),
+	PackedFloat32Array([0, 1, 0, 0, 0, 0]),
+	PackedFloat32Array([0, 0, 1, 0, 0, 0]),
+	PackedFloat32Array([0, 0, 0, 1, 0, 0]),
+	PackedFloat32Array([0, 0, 0, 0, 1, 0]),
+	PackedFloat32Array([0, 0, 0, 0, 0, 1]),
 ]
 
 @export_subgroup("Cozimento (Q = ∫T dt)")

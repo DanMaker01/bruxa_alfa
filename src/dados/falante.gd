@@ -33,7 +33,8 @@ static func do_texto(msg: String) -> Dictionary:
 	# "[color=red]..." / "[shake]..." no começo é BBCode da fala, não o cabeçalho [nome;foto;pos]
 	var dentro := msg.substr(1, fim - 1)
 	var tag_ini: String = dentro.trim_prefix("/").split("=")[0].split(" ")[0]
-	if not dentro.contains(";") and (tag_ini in DialogueBox.TAGS_BBCODE or DialogueBox.CORES_TAG.has(tag_ini)):
+	if not dentro.contains(";") and (tag_ini in DialogueBox.TAGS_BBCODE or DialogueBox.CORES_TAG.has(tag_ini) \
+			or "[%s]" % tag_ini == DialogueBox.TAG_PENSAMENTO):
 		return {"falante": null, "texto": msg}   # também as tags de cor ([item], [ator]...)
 	var campos := dentro.split(";")
 	var f := Falante.new()

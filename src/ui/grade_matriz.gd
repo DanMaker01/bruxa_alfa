@@ -1,5 +1,6 @@
 # grade_matriz.gd
-# A matriz A em miniatura (5x5): cada célula é um ponto que mostra o quanto ela se
+# A matriz A em miniatura: só o bloco 5x5 dos traços (a matriz é 6x6 homogênea; o empurrão
+# da 6ª coluna tem visual à parte). Cada célula é um ponto que mostra o quanto ela se
 # afasta da identidade (1 na diagonal, 0 fora).
 #   dourado = aumenta   vermelho = diminui   pontinho cinza = sem efeito
 #   tamanho = intensidade (DESVIO_CHEIO ou mais = ponto cheio)

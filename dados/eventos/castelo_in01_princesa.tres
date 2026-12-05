@@ -188,7 +188,16 @@ condicoes = Array[ExtResource("11_x")]([SubResource("P2_1"), SubResource("P2_2")
 sprite_frames = ExtResource("2_x")
 comandos = Array[ExtResource("3_x")]([SubResource("P2_3"), SubResource("P2_4")])
 
+[sub_resource type="Resource" id="Resource_id152"]
+script = ExtResource("11_x")
+variavel = "missao01_casamento"
+valor = 1.0
+
+[sub_resource type="Resource" id="Resource_weu0z"]
+script = ExtResource("4_x")
+condicoes = Array[ExtResource("11_x")]([SubResource("Resource_id152")])
+
 [resource]
 script = ExtResource("21_x")
 id = "castelo_in01_princesa"
-paginas = Array[ExtResource("4_x")]([SubResource("R_2"), SubResource("R_197"), SubResource("R_200"), SubResource("R_203"), SubResource("P1_5"), SubResource("P2_5")])
+paginas = Array[ExtResource("4_x")]([SubResource("R_2"), SubResource("R_197"), SubResource("R_200"), SubResource("R_203"), SubResource("P1_5"), SubResource("P2_5"), SubResource("Resource_weu0z")])

@@ -102,6 +102,26 @@ var _x_aberto: Button
 var tutorial = null         # a 1ª abertura vai até a página nova (escreve as novas)
 const RECT_CAPA := Rect2(170, 30, 300, 580)
 const COR_OURO := Color(0.85, 0.65, 0.25)
+## Imagens do livro (assets/ui/livro/livro_*.png, em 2x). Sem a imagem, desenha como antes.
+const DIR_TEX := "res://assets/ui/livro/"
+
+static func _tex(nome: String) -> Texture2D:
+	var p := DIR_TEX + nome + ".png"
+	return load(p) if ResourceLoader.exists(p) else null
+
+## StyleBox com a imagem `nome` esticada no painel; sem a imagem, usa `reserva`.
+static func _estilo_tex(nome: String, reserva: StyleBox) -> StyleBox:
+	var t := _tex(nome)
+	if t == null:
+		return reserva
+	var st := StyleBoxTexture.new()
+	st.texture = t
+	st.set_content_margin_all(6)
+	return st
+
+func _estilo_papel(lado: int, rascunho: bool) -> StyleBox:
+	var nome := "livro_pagina_rascunho" if rascunho else "livro_pagina"   # a mesma imagem nos dois lados
+	return _estilo_tex(nome, _caixa(COR_PAPEL_RASCUNHO if rascunho else COR_PAPEL, 4, Color(0, 0, 0, 0.15), 1))
 
 
 func _ready() -> void:
@@ -166,7 +186,7 @@ func _montar() -> void:
 	capa.position = RECT_LIVRO.position
 	capa.size = RECT_LIVRO.size
 	capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	capa.add_theme_stylebox_override("panel", _caixa(COR_CAPA, 10, Color(0, 0, 0, 0.4), 2))
+	capa.add_theme_stylebox_override("panel", _estilo_tex("livro_capa_aberta", _caixa(COR_CAPA, 10, Color(0, 0, 0, 0.4), 2)))
 	_corpo.add_child(capa)
 
 	for i in 2:
@@ -200,15 +220,25 @@ func _montar() -> void:
 		var fita := Control.new()
 		fita.position = Vector2(r.size.x - 42, -8)
 		fita.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var faixa := ColorRect.new()
-		faixa.color = COR_FITA
-		faixa.size = Vector2(18, 70)
-		faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		fita.add_child(faixa)
-		var ponta := Polygon2D.new()
-		ponta.polygon = PackedVector2Array([Vector2(0, 70), Vector2(18, 70), Vector2(18, 82), Vector2(9, 74), Vector2(0, 82)])
-		ponta.color = COR_FITA
-		fita.add_child(ponta)
+		var tex_fita := _tex("livro_fita")
+		if tex_fita:
+			var img := TextureRect.new()
+			img.texture = tex_fita
+			img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			img.stretch_mode = TextureRect.STRETCH_SCALE
+			img.size = Vector2(18, 82)
+			img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			fita.add_child(img)
+		else:
+			var faixa := ColorRect.new()
+			faixa.color = COR_FITA
+			faixa.size = Vector2(18, 70)
+			faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			fita.add_child(faixa)
+			var ponta := Polygon2D.new()
+			ponta.polygon = PackedVector2Array([Vector2(0, 70), Vector2(18, 70), Vector2(18, 82), Vector2(9, 74), Vector2(0, 82)])
+			ponta.color = COR_FITA
+			fita.add_child(ponta)
 		var estrela := _rotulo("★", 13, Color(0.45, 0.25, 0.05), false)
 		estrela.position = Vector2(2, 44)
 		fita.add_child(estrela)
@@ -221,6 +251,7 @@ func _montar() -> void:
 	lombada.position = Vector2(316, 22)
 	lombada.size = Vector2(8, 596)
 	lombada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lombada.visible = _tex("livro_capa_aberta") == null   # a imagem da capa já tem a lombada
 	_corpo.add_child(lombada)
 
 	# rodapé: setas e número
@@ -391,7 +422,7 @@ func _montar_pagina(lado: int, folha, numero: int) -> void:
 		caixa.remove_child(c)
 		c.queue_free()
 	var rascunho: bool = folha is Dictionary and folha.get("tipo") == "rascunho"
-	_papeis[lado].add_theme_stylebox_override("panel", _caixa(COR_PAPEL_RASCUNHO if rascunho else COR_PAPEL, 4, Color(0, 0, 0, 0.15), 1))
+	_papeis[lado].add_theme_stylebox_override("panel", _estilo_papel(lado, rascunho))
 	_carimbos[lado].visible = rascunho
 	_fitas[lado].visible = folha is Dictionary and folha.get("tipo") == "npc"
 	# sem página: nada (nem papel); transparente: a página para criar receita (ou a que
@@ -712,7 +743,7 @@ func _montar_edicao() -> void:
 		for c in caixa.get_children():
 			caixa.remove_child(c)
 			c.queue_free()
-		_papeis[lado].add_theme_stylebox_override("panel", _caixa(COR_PAPEL, 4, Color(0, 0, 0, 0.15), 1))
+		_papeis[lado].add_theme_stylebox_override("panel", _estilo_papel(lado, false))
 		_papeis[lado].modulate.a = 1.0
 		_papeis[lado].mouse_filter = Control.MOUSE_FILTER_STOP
 		_carimbos[lado].visible = false
@@ -874,7 +905,9 @@ func _montar_capa(frente: bool) -> Control:
 	var capa := Panel.new()
 	capa.size = RECT_CAPA.size
 	capa.mouse_filter = Control.MOUSE_FILTER_STOP
-	capa.add_theme_stylebox_override("panel", _caixa(COR_CAPA if frente else COR_CAPA.darkened(0.25), 10, Color(0, 0, 0, 0.5), 3))
+	var tem_tex := _tex("livro_capa_frente" if frente else "livro_capa_verso") != null
+	capa.add_theme_stylebox_override("panel", _estilo_tex("livro_capa_frente" if frente else "livro_capa_verso",
+			_caixa(COR_CAPA if frente else COR_CAPA.darkened(0.25), 10, Color(0, 0, 0, 0.5), 3)))
 	capa.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton or ev is InputEventScreenTouch:
 			accept_event())   # tocar ou arrastar na capa: _livro_fechado_input
@@ -884,6 +917,7 @@ func _montar_capa(frente: bool) -> Control:
 	lombada.size = Vector2(12, RECT_CAPA.size.y)
 	lombada.position = Vector2(0 if frente else RECT_CAPA.size.x - 12, 0)
 	lombada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lombada.visible = not tem_tex   # a imagem já tem lombada e moldura
 	raiz.add_child(lombada)
 	if frente:
 		var moldura := Panel.new()
@@ -891,6 +925,7 @@ func _montar_capa(frente: bool) -> Control:
 		moldura.size = RECT_CAPA.size - Vector2(36, 36)
 		moldura.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		moldura.add_theme_stylebox_override("panel", _caixa(Color(0, 0, 0, 0), 6, Color(COR_OURO, 0.8), 2))
+		moldura.visible = not tem_tex
 		raiz.add_child(moldura)
 		var titulo := _rotulo("Receitas", 34, COR_OURO, false)
 		titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1016,7 +1051,14 @@ func _livro_fechado_input(event: InputEvent) -> void:
 	if x and x.get_global_rect().has_point(ini):
 		return   # o ✕ da capa cuida
 	if d.length() > SWIPE_MIN:
-		fechar()   # arrastou (qualquer direção): sai
+		# puxar a capa como quem abre um livro: frente da direita para a esquerda,
+		# verso da esquerda para a direita (abre na última página). Outros arrastos: sai.
+		var horizontal: bool = absf(d.x) > absf(d.y)
+		var pela_frente: bool = _capa_fechada == _capa_frente
+		if horizontal and ((pela_frente and d.x < 0.0) or (not pela_frente and d.x > 0.0)):
+			abrir_livro()
+		else:
+			fechar()
 	elif _capa_fechada.get_global_rect().has_point(event.position):
 		abrir_livro()
 	else:

@@ -78,12 +78,22 @@ const TAXA_VOLTA: float = 0.8
 var _adiante: float = 0.0
 var _lado: float = 1.0
 
+## Corrida de cena (comando Mover com "correr"): a câmera vai mais à frente e chega lá mais rápido.
+const ADIANTE_CORRIDA_CENA: float = 110.0
+const TAXA_IDA_CENA: float = 4.0
+
+func _corrida_de_cena() -> bool:
+	var gm = player.get("game_manager")
+	var im = gm.get("input_manager") if gm else null
+	return im != null and im.get("auto_moving") == true
+
 func _atualizar_adiante(delta: float) -> void:
 	var correndo: bool = player.get("correndo") == true
 	if absf(player.velocity.x) > 5.0:
 		_lado = signf(player.velocity.x)
-	var alvo: float = _lado * ADIANTE_CORRIDA if correndo else 0.0
-	var taxa: float = TAXA_IDA if absf(alvo) > absf(_adiante) else TAXA_VOLTA
+	var cena: bool = correndo and _corrida_de_cena()
+	var alvo: float = _lado * (ADIANTE_CORRIDA_CENA if cena else ADIANTE_CORRIDA) if correndo else 0.0
+	var taxa: float = (TAXA_IDA_CENA if cena else TAXA_IDA) if absf(alvo) > absf(_adiante) else TAXA_VOLTA
 	_adiante = lerpf(_adiante, alvo, 1.0 - exp(-taxa * delta))
 
 ## Onde a câmera fica quando segue a bruxa.

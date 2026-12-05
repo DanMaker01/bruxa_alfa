@@ -13,6 +13,10 @@ extends Comando
 ## Variável que recebe 1 (aplicou) ou 0 (desistiu).
 @export var variavel: String = "aplicou_pocao"
 @export var texto_botao: String = "Aplicar poção"
+## Opcional: variável que recebe 1 se o item aplicado tem este nome (termina em * = começa com),
+## 0 se foi outro. Ex.: "Poção do Retorno*" para saber se o guarda bebeu o Retorno.
+@export var se_nome: String = ""
+@export var variavel_nome: String = ""
 ## id do evento onde aparece o efeito mágico (vazio = centro da tela).
 @export var evento_alvo: String = ""
 ## Face e nome no menu. Vazio = dados/falantes/<personalidade>.tres, se existir.
@@ -57,6 +61,12 @@ func _escolher(interp, ev, hud, gt) -> void:
 		if item:
 			var A := CalculadoraPocao.matriz_do_item(item)
 			var novo := calcular(gt.get_personality(personalidade), A)
+			if variavel_nome != "" and se_nome != "":
+				var n := str(item.nome)
+				var bate := n.begins_with(se_nome.trim_suffix("*")) if se_nome.ends_with("*") else n == se_nome
+				var ant_n = gt.get_var(variavel_nome)
+				gt.set_var(variavel_nome, 1.0 if bate else 0.0)
+				interp.variable_changed.emit(variavel_nome, ant_n, 1.0 if bate else 0.0)
 			_aplicar(interp, gt, A)
 			gt.remove_item(id, 1)
 			aplicou = 1.0
@@ -122,20 +132,31 @@ static func _para_traco(u: float) -> float:
 		Borda.TANH: return LIMITE * tanh(u / LIMITE)
 	return clampf(u, -LIMITE, LIMITE)
 
-## p' = A · p com a borda escolhida (sem aplicar).
+## p' = A · (p, 1) com a borda escolhida (sem aplicar). A é 6x6 homogênea (5x5 antiga = b 0).
+## Se a 6ª linha não for (0 … 0 1) (projetiva), divide pela 6ª coordenada.
 static func calcular(p: Array, A: Array) -> Array:
+	var M: Array = CalculadoraPocao.homogenea(A)
+	if M.is_empty():
+		M = CalculadoraPocao.identidade()
+	var n := CalculadoraPocao.N
 	var u: Array = []
 	for j in 5:
 		u.append(_para_interno(float(p[j])))
+	u.append(1.0)
+	var w := 0.0
+	for j in n:
+		w += float(M[n - 1][j]) * float(u[j])
+	if absf(w) < 0.0001:
+		w = 0.0001 if w >= 0.0 else -0.0001
 	var novo: Array = []
 	for i in 5:
 		var v := 0.0
-		for j in 5:
-			v += float(A[i][j]) * float(u[j])
-		novo.append(_para_traco(v))
+		for j in n:
+			v += float(M[i][j]) * float(u[j])
+		novo.append(_para_traco(v / w))
 	return novo
 
-## p' = A · p (linhas O, C, E, A, N), limitado a −10..10. Também usado ao "Usar" item no inventário.
+## p' = A · (p, 1) (linhas O, C, E, A, N), limitado a −10..10. Também usado ao "Usar" item no inventário.
 static func aplicar_matriz(interp, gt, personalidade: String, A: Array) -> void:
 	var p: Array = gt.get_personality(personalidade)
 	var novo: Array = calcular(p, A)

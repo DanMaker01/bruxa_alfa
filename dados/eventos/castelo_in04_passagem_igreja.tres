@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="1_qrljh"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="2_c2kd3"]
+[ext_resource type="Script" uid="uid://7c1614u5xl4b" path="res://src/dados/comandos/cmd_fade.gd" id="3_dwnsd"]
+[ext_resource type="Script" uid="uid://bnrknn0lpp5ss" path="res://src/dados/comandos/cmd_teleportar.gd" id="4_ortx6"]
+[ext_resource type="Script" uid="uid://dkw5y5gsrn515" path="res://src/dados/comandos/cmd_esperar.gd" id="5_8n8ah"]
+[ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="6_dfdx4"]
+[ext_resource type="Script" uid="uid://bx76ojik0lpci" path="res://src/dados/passo_rota.gd" id="7_c2kd3"]
+[ext_resource type="SpriteFrames" path="res://animacoes/porta.tres" id="7_gp288"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="8_64yes"]
+[ext_resource type="Script" uid="uid://bchvbuxgicj1n" path="res://src/dados/comandos/cmd_evento_animacao.gd" id="x0"]
+[ext_resource type="Script" uid="uid://bm6rsgpqii0pt" path="res://src/dados/comandos/cmd_som.gd" id="x1"]
+
+[sub_resource type="Resource" id="F_porta_abre1"]
+script = ExtResource("x0")
+evento = "castelo_in04_passagem_igreja"
+animacao = "aberta"
+
+[sub_resource type="Resource" id="F_porta_som1"]
+script = ExtResource("x1")
+arquivo = "res://audio/se/porta_abre.mp3"
+
+[sub_resource type="Resource" id="F_porta_esp1"]
+script = ExtResource("5_8n8ah")
+segundos = 0.25
+
+[sub_resource type="Resource" id="Resource_1hk6o"]
+script = ExtResource("3_dwnsd")
+tempo = 0.2
+
+[sub_resource type="Resource" id="Resource_dcu0w"]
+script = ExtResource("4_ortx6")
+mapa = "res://mapas/mapa_cidadeA_in03.tscn"
+posicao = Vector2(1430, 455)
+direcao = 1
+
+[sub_resource type="Resource" id="Resource_2kfn5"]
+script = ExtResource("5_8n8ah")
+segundos = 0.2
+
+[sub_resource type="Resource" id="Resource_mpele"]
+script = ExtResource("3_dwnsd")
+tipo = 1
+tempo = 0.5
+
+[sub_resource type="Resource" id="Resource_hb47w"]
+script = ExtResource("1_qrljh")
+sprite_frames = ExtResource("7_gp288")
+animacao = "parado"
+comandos = Array[ExtResource("2_c2kd3")]([SubResource("F_porta_abre1"), SubResource("F_porta_som1"), SubResource("F_porta_esp1"), SubResource("Resource_1hk6o"), SubResource("Resource_dcu0w"), SubResource("Resource_2kfn5"), SubResource("Resource_mpele")])
+
+[resource]
+script = ExtResource("8_64yes")
+id = "castelo_in04_passagem_igreja"
+paginas = Array[ExtResource("1_qrljh")]([SubResource("Resource_hb47w")])

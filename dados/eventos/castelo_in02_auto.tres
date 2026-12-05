@@ -27,11 +27,13 @@ script = ExtResource("6_8quck")
 [sub_resource type="Resource" id="Resource_fenex"]
 script = ExtResource("4_2fbjl")
 metadata/_custom_type_script = "uid://dkw5y5gsrn515"
+segundos = 0.2
 
 [sub_resource type="Resource" id="Resource_sjcg8"]
 script = ExtResource("5_5m6an")
 destino = 1
 ate_evento = "castelo_in02_passagem_in03"
+correr = true
 
 [sub_resource type="Resource" id="D_abre"]
 script = ExtResource("x0")
@@ -135,6 +137,7 @@ metadata/_custom_type_script = "uid://7c1614u5xl4b"
 [sub_resource type="Resource" id="Resource_2fbjl"]
 script = ExtResource("4_2fbjl")
 metadata/_custom_type_script = "uid://dkw5y5gsrn515"
+segundos = 0.3
 
 [sub_resource type="Resource" id="Resource_5m6an"]
 script = ExtResource("6_8quck")

@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Resource" path="res://dados/falantes/velha.tres" id="E2"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E4"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E6"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E7"]
+[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc2.tres" id="E8"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E9"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E10"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E11"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E0")
+tipo = 6
+valor = 0.0
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E1")
+condicao = SubResource("N_1")
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Mais uma. O que foi que você fez, menina?"
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E3")
+personagem = ExtResource("E4")
+texto = "Dizem que sou bruxa."
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "De mim disseram o mesmo. E eu só faço chá."
+
+[sub_resource type="Resource" id="N_6"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Camomila para dormir, hortelã para a barriga... e agora estou aqui."
+
+[sub_resource type="Resource" id="N_7"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Se quiser usar minha chaleira, fique à vontade. Não tenho mais para quem fazer chá."
+
+[sub_resource type="Resource" id="N_8"]
+script = ExtResource("E5")
+escopo = 1
+valor = 1.0
+
+[sub_resource type="Resource" id="N_9"]
+script = ExtResource("E6")
+
+[sub_resource type="Resource" id="N_10"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "O guarda dorme pouco e confia menos ainda. Mas aceita qualquer coisa de graça."
+
+[sub_resource type="Resource" id="N_11"]
+script = ExtResource("E7")
+
+[sub_resource type="Resource" id="N_12"]
+script = ExtResource("E10")
+sprite_frames = ExtResource("E8")
+comandos = Array[ExtResource("E9")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_9"), SubResource("N_10"), SubResource("N_11")])
+
+[sub_resource type="Resource" id="N_13"]
+script = ExtResource("E0")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_14"]
+script = ExtResource("E10")
+condicoes = Array[ExtResource("E0")]([SubResource("N_13")])
+
+[resource]
+script = ExtResource("E11")
+id = "castelo_in04_velha"
+paginas = Array[ExtResource("E10")]([SubResource("N_12"), SubResource("N_14")])

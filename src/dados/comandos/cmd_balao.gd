@@ -94,7 +94,7 @@ static func _criar_balao(emocao_: int) -> Node2D:
 	return raiz
 
 ## Sprite do balão (opcional). Desenhe em 2× (ESCALA_SPRITE = 0.5): corpo + rabicho embaixo, no meio.
-const SPRITE_BALAO := "res://assets/ui/balao.png"
+const SPRITE_BALAO := "res://assets/ui/balao/balao.png"
 ## Cantos do sprite (px do sprite) que não esticam.
 const MARGEM_SPRITE: int = 40
 ## Altura (px do sprite) do rabicho, na faixa de baixo do sprite.

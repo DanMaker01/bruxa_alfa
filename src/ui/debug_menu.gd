@@ -1094,6 +1094,12 @@ func _atualizar_mapa() -> void:
 	legenda.add_theme_color_override("font_color", COR_TEXTO.darkened(0.3))
 	_lista_mapa.add_child(legenda)
 
+	var info_ev := CheckBox.new()
+	info_ev.text = "Mostrar evento e página ativa (em cima de cada evento)"
+	info_ev.button_pressed = ferramentas.info_eventos_visivel()
+	info_ev.toggled.connect(func(v: bool): ferramentas.mostrar_info_eventos(v))
+	_lista_mapa.add_child(info_ev)
+
 	var atravessa := CheckBox.new()
 	atravessa.text = "Bruxa atravessa tudo"
 	atravessa.button_pressed = ferramentas.player_atravessando()

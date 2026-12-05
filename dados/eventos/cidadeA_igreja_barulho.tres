@@ -192,7 +192,7 @@ condicao = SubResource("I_1")
 script = ExtResource("Ix7")
 personagem = ExtResource("Ix9")
 face = "pensando"
-texto = "[pensamento]Agora que o casamento acabou, o castelo deve abrir de novo."
+texto = "[pensamento]Agora que o casamento acabou, o rei e a princesa devem voltar ao castelo."
 
 [sub_resource type="Resource" id="I_51"]
 script = ExtResource("Ix7")

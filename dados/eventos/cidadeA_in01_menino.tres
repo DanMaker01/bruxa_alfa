@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Resource" path="res://dados/falantes/menino.tres" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E1"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E2"]
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E3"]
+[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc3.tres" id="E4"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E5"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E6"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E1")
+personagem = ExtResource("E0")
+texto = "Moça! Agora eu ajudo a vó. Ela me ensina os chás."
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E1")
+personagem = ExtResource("E0")
+texto = "E ninguém aqui vai me prender por causa de um pão."
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E2")
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E3")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E2")
+condicoes = Array[ExtResource("E3")]([SubResource("N_4")])
+sprite_frames = ExtResource("E4")
+comandos = Array[ExtResource("E5")]([SubResource("N_1"), SubResource("N_2")])
+
+[resource]
+script = ExtResource("E6")
+id = "cidadeA_in01_menino"
+paginas = Array[ExtResource("E2")]([SubResource("N_3"), SubResource("N_5")])

@@ -196,7 +196,7 @@ func request_event_activation(event_node: Node2D) -> void:
 # =============================================================================
 # API PÚBLICA (repassada aos módulos)
 # =============================================================================
-func abrir_preparo() -> void: preparo.abrir()
+func abrir_preparo(visual: Dictionary = {}) -> void: preparo.abrir(visual)
 func fechar_preparo(resultado: Dictionary = {}) -> void: preparo.fechar(resultado)
 func fade_out(tempo: float = 1.0) -> void: fade.fade_out(tempo)
 func fade_in(tempo: float = 1.0) -> void: fade.fade_in(tempo)

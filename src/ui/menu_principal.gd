@@ -66,8 +66,7 @@ func abrir() -> void:
 	visible = true
 	get_tree().paused = true
 	_interpreter_ligado(false)
-	var b: Button = get_node("VBoxContainer/Carregar")
-	b.disabled = not SaveJogo.existe_algum()
+	PainelMenu.ligar(get_node("VBoxContainer/Carregar"), SaveJogo.existe_algum())
 
 func _fechar_menu() -> void:
 	visible = false
@@ -107,3 +106,4 @@ func _abrir_painel(p: PainelMenu) -> void:
 	_painel = p
 	add_child(p)
 	p.fechou.connect(func(): _painel = null)
+	p.saves_mudaram.connect(func(): PainelMenu.ligar(get_node("VBoxContainer/Carregar"), SaveJogo.existe_algum()))

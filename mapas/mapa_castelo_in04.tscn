@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dqq80it68on17"]
+
+[ext_resource type="Script" uid="uid://dsxujjugldv23" path="res://src/cena/mapa_base.gd" id="1_3g7sn"]
+[ext_resource type="Texture2D" uid="uid://b5xybp6gbonpl" path="res://assets/mapa/mapa_castelo_in04/mapa_castelo_in04_fundo.png" id="2_adjt8"]
+[ext_resource type="Texture2D" uid="uid://oje8juvvy8p8" path="res://assets/mapa/mapa_castelo_in04/mapa_castelo_in04_frente.png" id="3_3g7sn"]
+[ext_resource type="Script" uid="uid://bjxlt3vqym72w" path="res://src/cena/evento_base.gd" id="5_11ncy"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_passagem_igreja.tres" id="ev_igreja"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_porta_castelo.tres" id="ev_castelo"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_guarda.tres" id="ev_castelo_in04_guarda"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_grade.tres" id="ev_castelo_in04_grade"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_velha.tres" id="ev_castelo_in04_velha"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_chaleira.tres" id="ev_castelo_in04_chaleira"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_menino.tres" id="ev_castelo_in04_menino"]
+[ext_resource type="Script" path="res://src/cena/area_spawn.gd" id="x_area_spawn"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_spawn_palido.tres" id="ev_castelo_in04_spawn_palido"]
+[ext_resource type="Resource" path="res://dados/eventos/castelo_in04_spawn_brilhante.tres" id="ev_castelo_in04_spawn_brilhante"]
+
+[node name="CasteloIn04" type="Node2D" unique_id=231347479]
+script = ExtResource("1_3g7sn")
+bruxa_no_centro = false
+metadata/_edit_vertical_guides_ = [2358.0, 2028.0, -56.0]
+
+[node name="Meio" type="Parallax2D" parent="." unique_id=1011851333]
+z_index = 5
+scroll_scale = Vector2(1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Meio" unique_id=1731043530]
+z_index = -4
+texture = ExtResource("2_adjt8")
+centered = false
+
+[node name="Frente" type="Parallax2D" parent="." unique_id=295467147]
+z_index = 10
+scroll_scale = Vector2(1.1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Frente" unique_id=353949888]
+z_index = -4
+texture = ExtResource("3_3g7sn")
+centered = false
+
+[node name="Eventos" type="Parallax2D" parent="." unique_id=1673461017]
+z_index = 1
+
+[node name="Porta" type="CharacterBody2D" parent="Eventos" unique_id=516211611]
+z_index = 3
+position = Vector2(96.00012, 416)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_igreja")
+
+[node name="Porta2" type="CharacterBody2D" parent="Eventos" unique_id=1382712899]
+z_index = 3
+position = Vector2(3376, 416.00003)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo")
+
+[node name="Auto" type="CharacterBody2D" parent="Eventos" unique_id=1026644220]
+z_index = 3
+position = Vector2(72, 64)
+script = ExtResource("5_11ncy")
+
+[node name="Guarda1" type="CharacterBody2D" parent="Eventos" unique_id=1118720276]
+z_index = 3
+position = Vector2(1280, 464)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_guarda")
+
+[node name="GradeBruxa" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(1376, 416)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_grade")
+
+[node name="Velha" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(1850, 464)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_velha")
+
+[node name="Chaleira" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(1984, 464)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_chaleira")
+
+[node name="GradeMeio" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(2080, 416)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_grade")
+
+[node name="Menino" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(2176, 464)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_menino")
+
+[node name="GradeMenino" type="CharacterBody2D" parent="Eventos"]
+z_index = 3
+position = Vector2(2704, 416)
+script = ExtResource("5_11ncy")
+evento = ExtResource("ev_castelo_in04_grade")
+
+[node name="SpawnPalido" type="Node2D" parent="Eventos"]
+z_index = 3
+position = Vector2(2432, 480)
+script = ExtResource("x_area_spawn")
+evento = ExtResource("ev_castelo_in04_spawn_palido")
+quantidade = 4
+largura = 400.0
+cooldown = 15.0
+
+[node name="SpawnBrilhante" type="Node2D" parent="Eventos"]
+z_index = 3
+position = Vector2(2432, 480)
+script = ExtResource("x_area_spawn")
+evento = ExtResource("ev_castelo_in04_spawn_brilhante")
+quantidade = 1
+largura = 400.0
+cooldown = 120.0

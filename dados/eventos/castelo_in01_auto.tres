@@ -27,7 +27,7 @@ segundos = 0.5
 
 [sub_resource type="Resource" id="R_3"]
 script = ExtResource("3_x")
-posicao = Vector2(1552, 505)
+posicao = Vector2(2250, 505)
 tempo = 2.5
 
 [sub_resource type="Resource" id="R_4"]
@@ -57,7 +57,7 @@ segundos = 2.3
 script = ExtResource("6_x")
 alvo = 1
 evento = "castelo_in01_guarda1"
-x = 1504
+x = 2202
 y = 464
 velocidade = 170.0
 direcao = 2
@@ -67,7 +67,7 @@ esperar = false
 script = ExtResource("6_x")
 alvo = 1
 evento = "castelo_in01_guarda2"
-x = 1224
+x = 1922
 y = 464
 velocidade = 170.0
 direcao = 2
@@ -75,7 +75,7 @@ esperar = false
 
 [sub_resource type="Resource" id="R_11"]
 script = ExtResource("6_x")
-x = 1364.0
+x = 2062.0
 velocidade = 170.0
 direcao = 2
 
@@ -109,7 +109,7 @@ segundos = 1.5
 
 [sub_resource type="Resource" id="C_centro"]
 script = ExtResource("3_x")
-posicao = Vector2(1510, 505)
+posicao = Vector2(2208, 505)
 tempo = 0.8
 
 [sub_resource type="Resource" id="C_esp_centro"]

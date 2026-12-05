@@ -29,15 +29,24 @@ var _prog: float = 0.0   # 0..1, animação de "antes" virando "depois"
 var _origem: Array = [0, 1, 2, 3, 4]   # de qual ponta cada vértice do "depois" sai
 var _so_escala: bool = true
 
-## Calcula o "depois" (A · neutro) e anima.
+## Calcula o "depois" (A · (neutro, 1), igual a aplicar a poção) e anima.
 func mostrar(A: Array, duracao: float = 0.8) -> void:
+	# vetor homogêneo: aqui os traços vão de 0 a 1 (= 0 a 10), então o empurrão b (em traços)
+	# entra como b/10; 6ª linha diferente de (0 … 0 1) divide (projetiva)
+	var M: Array = CalculadoraPocao.homogenea(A)
+	if M.is_empty():
+		M = CalculadoraPocao.identidade()
+	var w6: float = float(M[5][5])
+	for j in 5:
+		w6 += float(M[5][j]) * _antes[j] * 10.0
+	if absf(w6) < 0.0001:
+		w6 = 0.0001
 	_depois = []
 	for i in 5:
-		var v := 0.0
+		var v: float = float(M[i][5]) / 10.0
 		for j in 5:
-			var aij: float = float(A[i][j]) if i < A.size() and j < A[i].size() else (1.0 if i == j else 0.0)
-			v += aij * _antes[j]
-		_depois.append(v)
+			v += float(M[i][j]) * _antes[j]
+		_depois.append(v / w6)
 	# origem de cada vértice: o traço que mais pesa na linha i de A
 	_origem = []
 	_so_escala = true

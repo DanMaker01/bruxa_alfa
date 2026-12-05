@@ -1,0 +1,270 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Resource" path="res://dados/falantes/menino.tres" id="E2"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E4"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E5"]
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E6"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E7"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="E8"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_colher_spawn.gd" id="E9"]
+[ext_resource type="Resource" path="res://dados/itens/cogumelo_brilhante.tres" id="E10"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_item.gd" id="E11"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E12"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_direcao.gd" id="E13"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_esperar.gd" id="E14"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_goto.gd" id="E15"]
+[ext_resource type="Resource" path="res://dados/itens/cogumelo_palido.tres" id="E16"]
+[ext_resource type="Resource" path="res://dados/itens/po_retorno.tres" id="E17"]
+[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc3.tres" id="E18"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E19"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E20"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E21"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E0")
+tipo = 6
+valor = 0.0
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E1")
+condicao = SubResource("N_1")
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Psst! Moça! Aqui, na outra cela."
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Eu peguei um pão. Só um. Minha irmã estava com fome."
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Aqui no canto nasce cogumelo. Quer? Eu passo pela grade."
+
+[sub_resource type="Resource" id="N_6"]
+script = ExtResource("E4")
+escopo = 1
+valor = 1.0
+
+[sub_resource type="Resource" id="N_7"]
+script = ExtResource("E5")
+
+[sub_resource type="Resource" id="N_8"]
+script = ExtResource("E7")
+personagem = ExtResource("E6")
+pergunta = "(Peço alguma coisa ao menino?)"
+opcoes = Array[String](["Um cogumelo brilhante.", "Um cogumelo pálido.", "Um pó de retorno.", "Nada."])
+labels = Array[String](["brilhante", "palido", "po", "fim"])
+
+[sub_resource type="Resource" id="N_9"]
+script = ExtResource("E8")
+nome = "brilhante"
+
+[sub_resource type="Resource" id="N_10"]
+script = ExtResource("E9")
+area = "SpawnBrilhante"
+variavel = "masmorra_colheu"
+
+[sub_resource type="Resource" id="N_11"]
+script = ExtResource("E0")
+variavel = "masmorra_colheu"
+valor = 1.0
+
+[sub_resource type="Resource" id="N_12"]
+script = ExtResource("E1")
+condicao = SubResource("N_11")
+
+[sub_resource type="Resource" id="N_13"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Toma! Esse brilha que nem vaga-lume. Nasce pouco."
+
+[sub_resource type="Resource" id="N_14"]
+script = ExtResource("E11")
+item = ExtResource("E10")
+
+[sub_resource type="Resource" id="N_15"]
+script = ExtResource("E12")
+
+[sub_resource type="Resource" id="N_16"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+
+[sub_resource type="Resource" id="N_17"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_18"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+direcao = 1
+
+[sub_resource type="Resource" id="N_19"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_20"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Não tem nenhum ainda. Espera nascer."
+
+[sub_resource type="Resource" id="N_21"]
+script = ExtResource("E5")
+
+[sub_resource type="Resource" id="N_22"]
+script = ExtResource("E15")
+label = "fim"
+
+[sub_resource type="Resource" id="N_23"]
+script = ExtResource("E8")
+nome = "palido"
+
+[sub_resource type="Resource" id="N_24"]
+script = ExtResource("E9")
+area = "SpawnPalido"
+variavel = "masmorra_colheu"
+
+[sub_resource type="Resource" id="N_25"]
+script = ExtResource("E0")
+variavel = "masmorra_colheu"
+valor = 1.0
+
+[sub_resource type="Resource" id="N_26"]
+script = ExtResource("E1")
+condicao = SubResource("N_25")
+
+[sub_resource type="Resource" id="N_27"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Toma. Desse aqui tem de monte."
+
+[sub_resource type="Resource" id="N_28"]
+script = ExtResource("E11")
+item = ExtResource("E16")
+
+[sub_resource type="Resource" id="N_29"]
+script = ExtResource("E12")
+
+[sub_resource type="Resource" id="N_30"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+
+[sub_resource type="Resource" id="N_31"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_32"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+direcao = 1
+
+[sub_resource type="Resource" id="N_33"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_34"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Não tem nenhum ainda. Espera nascer."
+
+[sub_resource type="Resource" id="N_35"]
+script = ExtResource("E5")
+
+[sub_resource type="Resource" id="N_36"]
+script = ExtResource("E15")
+label = "fim"
+
+[sub_resource type="Resource" id="N_37"]
+script = ExtResource("E8")
+nome = "po"
+
+[sub_resource type="Resource" id="N_38"]
+script = ExtResource("E0")
+variavel = "masmorra_pos"
+operador = 3
+valor = 3.0
+
+[sub_resource type="Resource" id="N_39"]
+script = ExtResource("E1")
+condicao = SubResource("N_38")
+
+[sub_resource type="Resource" id="N_40"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Esse pó estava no canto. Tinha três. Serve para quê?"
+
+[sub_resource type="Resource" id="N_41"]
+script = ExtResource("E11")
+item = ExtResource("E17")
+
+[sub_resource type="Resource" id="N_42"]
+script = ExtResource("E4")
+variavel = "masmorra_pos"
+operacao = 1
+valor = 1.0
+
+[sub_resource type="Resource" id="N_43"]
+script = ExtResource("E12")
+
+[sub_resource type="Resource" id="N_44"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+
+[sub_resource type="Resource" id="N_45"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_46"]
+script = ExtResource("E13")
+alvo = 1
+evento = "castelo_in04_menino"
+direcao = 1
+
+[sub_resource type="Resource" id="N_47"]
+script = ExtResource("E14")
+segundos = 0.4
+
+[sub_resource type="Resource" id="N_48"]
+script = ExtResource("E3")
+personagem = ExtResource("E2")
+texto = "Acabou o pó. Era só aquilo."
+
+[sub_resource type="Resource" id="N_49"]
+script = ExtResource("E5")
+
+[sub_resource type="Resource" id="N_50"]
+script = ExtResource("E8")
+nome = "fim"
+
+[sub_resource type="Resource" id="N_51"]
+script = ExtResource("E20")
+sprite_frames = ExtResource("E18")
+comandos = Array[ExtResource("E19")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_9"), SubResource("N_10"), SubResource("N_12"), SubResource("N_13"), SubResource("N_14"), SubResource("N_15"), SubResource("N_16"), SubResource("N_17"), SubResource("N_18"), SubResource("N_19"), SubResource("N_20"), SubResource("N_21"), SubResource("N_22"), SubResource("N_23"), SubResource("N_24"), SubResource("N_26"), SubResource("N_27"), SubResource("N_28"), SubResource("N_29"), SubResource("N_30"), SubResource("N_31"), SubResource("N_32"), SubResource("N_33"), SubResource("N_34"), SubResource("N_35"), SubResource("N_36"), SubResource("N_37"), SubResource("N_39"), SubResource("N_40"), SubResource("N_41"), SubResource("N_42"), SubResource("N_43"), SubResource("N_44"), SubResource("N_45"), SubResource("N_46"), SubResource("N_47"), SubResource("N_48"), SubResource("N_49"), SubResource("N_50")])
+area_pos = Vector2(-48, 0)
+area_scale = Vector2(1.5, 1)
+
+[sub_resource type="Resource" id="N_52"]
+script = ExtResource("E0")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_53"]
+script = ExtResource("E20")
+condicoes = Array[ExtResource("E0")]([SubResource("N_52")])
+
+[resource]
+script = ExtResource("E21")
+id = "castelo_in04_menino"
+paginas = Array[ExtResource("E20")]([SubResource("N_51"), SubResource("N_53")])

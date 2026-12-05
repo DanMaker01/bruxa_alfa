@@ -11,46 +11,67 @@
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="8_h04bd"]
 [ext_resource type="Script" uid="uid://bchvbuxgicj1n" path="res://src/dados/comandos/cmd_evento_animacao.gd" id="x0"]
 [ext_resource type="Script" uid="uid://bm6rsgpqii0pt" path="res://src/dados/comandos/cmd_som.gd" id="x1"]
+[ext_resource type="Script" uid="uid://b1tdhp42w02s7" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="12_m0xsu"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="13_ftss6"]
 
-[sub_resource type="Resource" id="F_porta_abre1"]
-script = ExtResource("x0")
-evento = "castelo_in01_passagem_in02"
-animacao = "aberta"
-
-[sub_resource type="Resource" id="F_porta_som1"]
-script = ExtResource("x1")
-arquivo = "res://audio/se/porta_abre.mp3"
-
-[sub_resource type="Resource" id="F_porta_esp1"]
-script = ExtResource("5_cy33g")
-segundos = 0.25
-
-[sub_resource type="Resource" id="Resource_1hk6o"]
-script = ExtResource("3_mt5sr")
-tempo = 0.2
-
-[sub_resource type="Resource" id="Resource_dcu0w"]
-script = ExtResource("4_41e50")
-mapa = "uid://dmw6wkwi6gg55"
-posicao = Vector2(100, 505)
-direcao = 2
-
-[sub_resource type="Resource" id="Resource_2kfn5"]
-script = ExtResource("5_cy33g")
-segundos = 0.2
-
-[sub_resource type="Resource" id="Resource_mpele"]
-script = ExtResource("3_mt5sr")
-tipo = 1
-tempo = 0.5
+[sub_resource type="Resource" id="Resource_ahmft"]
+script = ExtResource("12_m0xsu")
+personagem = ExtResource("13_ftss6")
+face = "pensando"
+texto = "[pensamento]Não dá para entrar aí com todo mundo olhando."
 
 [sub_resource type="Resource" id="Resource_hb47w"]
 script = ExtResource("1_7jmql")
 sprite_frames = ExtResource("7_tersp")
 animacao = "parado"
-comandos = Array[ExtResource("2_2sqls")]([SubResource("F_porta_abre1"), SubResource("F_porta_som1"), SubResource("F_porta_esp1"), SubResource("Resource_1hk6o"), SubResource("Resource_dcu0w"), SubResource("Resource_2kfn5"), SubResource("Resource_mpele")])
+comandos = Array[ExtResource("2_2sqls")]([SubResource("Resource_ahmft")])
+
+[sub_resource type="Resource" id="Resource_ynity"]
+script = ExtResource("6_wpxov")
+variavel = "missao01_casamento"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="Resource_8yqsq"]
+script = ExtResource("x0")
+evento = "castelo_in01_passagem_in02"
+animacao = "aberta"
+
+[sub_resource type="Resource" id="Resource_38l7p"]
+script = ExtResource("x1")
+arquivo = "res://audio/se/porta_abre.mp3"
+
+[sub_resource type="Resource" id="Resource_f83h0"]
+script = ExtResource("5_cy33g")
+segundos = 0.25
+
+[sub_resource type="Resource" id="Resource_njldx"]
+script = ExtResource("3_mt5sr")
+tempo = 0.2
+
+[sub_resource type="Resource" id="Resource_p1rll"]
+script = ExtResource("4_41e50")
+mapa = "res://mapas/mapa_castelo_in02.tscn"
+posicao = Vector2(100, 505)
+direcao = 2
+
+[sub_resource type="Resource" id="Resource_0yzcs"]
+script = ExtResource("5_cy33g")
+segundos = 0.2
+
+[sub_resource type="Resource" id="Resource_8g12y"]
+script = ExtResource("3_mt5sr")
+tipo = 1
+tempo = 0.5
+
+[sub_resource type="Resource" id="Resource_del2f"]
+script = ExtResource("1_7jmql")
+sprite_frames = ExtResource("7_tersp")
+animacao = "parado"
+condicoes = Array[ExtResource("6_wpxov")]([SubResource("Resource_ynity")])
+comandos = Array[ExtResource("2_2sqls")]([SubResource("Resource_8yqsq"), SubResource("Resource_38l7p"), SubResource("Resource_f83h0"), SubResource("Resource_njldx"), SubResource("Resource_p1rll"), SubResource("Resource_0yzcs"), SubResource("Resource_8g12y")])
 
 [resource]
 script = ExtResource("8_h04bd")
 id = "castelo_in01_passagem_in02"
-paginas = Array[ExtResource("1_7jmql")]([SubResource("Resource_hb47w")])
+paginas = Array[ExtResource("1_7jmql")]([SubResource("Resource_hb47w"), SubResource("Resource_del2f")])

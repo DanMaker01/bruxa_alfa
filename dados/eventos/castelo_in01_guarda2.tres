@@ -66,7 +66,24 @@ condicoes = Array[ExtResource("4_0nrcw")]([SubResource("P2_1"), SubResource("P2_
 sprite_frames = ExtResource("2_x")
 comandos = Array[ExtResource("3_x")]([SubResource("P2_3")])
 
+[sub_resource type="Resource" id="Resource_pupcx"]
+script = ExtResource("4_0nrcw")
+variavel = "missao01_casamento"
+valor = 1.0
+
+[sub_resource type="Resource" id="Resource_4ok0u"]
+script = ExtResource("1_x")
+texto = "Nem pense em atrapalhar o casamento, bruxa."
+personagem = ExtResource("x0")
+posicao = 100.0
+
+[sub_resource type="Resource" id="Resource_iuy17"]
+script = ExtResource("4_x")
+sprite_frames = ExtResource("2_x")
+condicoes = Array[ExtResource("4_0nrcw")]([SubResource("Resource_pupcx")])
+comandos = Array[ExtResource("3_x")]([SubResource("Resource_4ok0u")])
+
 [resource]
 script = ExtResource("5_x")
 id = "castelo_in01_guarda2"
-paginas = Array[ExtResource("4_x")]([SubResource("R_2"), SubResource("P1_4"), SubResource("P2_4")])
+paginas = Array[ExtResource("4_x")]([SubResource("R_2"), SubResource("P1_4"), SubResource("P2_4"), SubResource("Resource_iuy17")])

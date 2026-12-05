@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E1"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E2"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E3"]
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E4"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E5"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E1")
+personagem = ExtResource("E0")
+face = "pensando"
+texto = "[pensamento]Trancada."
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E3")
+passavel = false
+comandos = Array[ExtResource("E2")]([SubResource("N_1")])
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E4")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E3")
+condicoes = Array[ExtResource("E4")]([SubResource("N_3")])
+
+[resource]
+script = ExtResource("E5")
+id = "castelo_in04_grade"
+paginas = Array[ExtResource("E3")]([SubResource("N_2"), SubResource("N_4")])

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://boos1upi7c7fn" path="res://src/ui/hud.gd" id="1_oo0fn"]
 [ext_resource type="Script" uid="uid://bsqlrolg2y4yy" path="res://src/ui/carta.gd" id="2_carta"]
 [ext_resource type="PackedScene" uid="uid://c2hpmhdnt43qb" path="res://scenes/status.tscn" id="3_5ysmq"]
-[ext_resource type="Texture2D" uid="uid://b8g17f8odkjvu" path="res://assets/ui/hud_frame2.png" id="4_6fi6k"]
+[ext_resource type="Texture2D" path="res://assets/ui/cartas/hud_frame2.png" id="4_6fi6k"]
 [ext_resource type="Script" uid="uid://bos74dewdq3ix" path="res://src/ui/pentagrama_verso.gd" id="6_penta_verso"]
 [ext_resource type="Script" uid="uid://d3rgd1vdjsoeo" path="res://src/ui/lista_rolavel.gd" id="7_lista"]
 

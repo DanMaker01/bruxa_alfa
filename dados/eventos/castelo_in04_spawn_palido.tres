@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Resource" path="res://dados/itens/cogumelo_palido.tres" id="E2"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_item.gd" id="E3"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E4"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E5"]
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E6"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E7"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E8"]
+[ext_resource type="SpriteFrames" path="res://animacoes/cogumelo.tres" id="E9"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E10"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E11"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E12"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E0")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E1")
+condicao = SubResource("N_1")
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E3")
+item = ExtResource("E2")
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E4")
+escopo = 1
+valor = 1.0
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E5")
+
+[sub_resource type="Resource" id="N_6"]
+script = ExtResource("E7")
+personagem = ExtResource("E6")
+face = "pensando"
+texto = "[pensamento]Não alcanço daqui. O menino pode pegar para mim."
+
+[sub_resource type="Resource" id="N_7"]
+script = ExtResource("E8")
+
+[sub_resource type="Resource" id="N_8"]
+script = ExtResource("E11")
+sprite_frames = ExtResource("E9")
+comandos = Array[ExtResource("E10")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7")])
+
+[sub_resource type="Resource" id="N_9"]
+script = ExtResource("E0")
+tipo = 6
+valor = 1.0
+
+[sub_resource type="Resource" id="N_10"]
+script = ExtResource("E11")
+condicoes = Array[ExtResource("E0")]([SubResource("N_9")])
+
+[resource]
+script = ExtResource("E12")
+id = "castelo_in04_spawn_palido"
+paginas = Array[ExtResource("E11")]([SubResource("N_8"), SubResource("N_10")])

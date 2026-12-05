@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="1_pag"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="2_cmd"]
+[ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="3_msg"]
+[ext_resource type="SpriteFrames" path="res://animacoes/porta.tres" id="4_porta"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="5_ev"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="6_bruxa"]
+
+[sub_resource type="Resource" id="M_trancada"]
+script = ExtResource("3_msg")
+personagem = ExtResource("6_bruxa")
+texto = "[pensamento]Trancada. Não abre por aqui."
+
+[sub_resource type="Resource" id="P_1"]
+script = ExtResource("1_pag")
+sprite_frames = ExtResource("4_porta")
+animacao = "parado"
+comandos = Array[ExtResource("2_cmd")]([SubResource("M_trancada")])
+
+[resource]
+script = ExtResource("5_ev")
+id = "castelo_in04_porta_castelo"
+paginas = Array[ExtResource("1_pag")]([SubResource("P_1")])

@@ -230,7 +230,7 @@ func _populate_inventory(inventory: Dictionary):
 		button.set_meta("item", item_name)
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE   # quem decide toque x arraste é a ListaRolavel
 		if item_name == _item_chegando:
-			button.modulate.a = 0.0   # poção ainda voando: a linha recriada continua escondida
+			_esconder_linha(button)   # poção ainda voando: a linha recriada continua escondida
 		inventory_container.add_child(button)
 
 # =============================================================================
@@ -263,8 +263,20 @@ func preparar_item_chegando(id: String, esconder: bool = true) -> Vector2:
 	if lista is ScrollContainer:
 		lista.ensure_control_visible(linha)
 	if esconder:
-		linha.modulate.a = 0.0
+		_esconder_linha(linha)
 	return linha.global_position + linha.size * 0.5
+
+## Linha escondida: transparente E sem texto (o nome só aparece no destaque).
+func _esconder_linha(linha: Control) -> void:
+	linha.modulate.a = 0.0
+	if linha is Button and not linha.has_meta("texto_escondido"):
+		linha.set_meta("texto_escondido", linha.text)
+		linha.text = ""
+
+func _revelar_texto(linha: Control) -> void:
+	if linha is Button and linha.has_meta("texto_escondido"):
+		linha.text = str(linha.get_meta("texto_escondido"))
+		linha.remove_meta("texto_escondido")
 
 ## A linha do item aparece com um brilho dourado.
 func destacar_item(id: String) -> void:
@@ -273,6 +285,7 @@ func destacar_item(id: String) -> void:
 	var linha := _linha_do_item(id)
 	if linha == null:
 		return
+	_revelar_texto(linha)
 	var tw := linha.create_tween()
 	if linha.modulate.a < 0.5:   # poção nova (escondida): aparece com o brilho
 		linha.modulate = Color(1.6, 1.3, 0.6, 0.0)

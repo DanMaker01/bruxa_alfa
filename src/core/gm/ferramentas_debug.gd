@@ -9,6 +9,7 @@ extends Node
 
 var gm   # GameManager
 var areas: DebugAreas = null
+var info_eventos: DebugEventos = null
 ## Caldeirão: mostra gráfico, painel "Na panela", indicadores e a área dos itens.
 var caldeirao_debug: bool = false
 
@@ -49,6 +50,20 @@ func mostrar_areas(ligar: bool) -> void:
 
 func areas_visiveis() -> bool:
 	return is_instance_valid(areas) and areas.visible
+
+## Id, página ativa, gatilho, sólido/passável e self-variables em cima de cada evento.
+func mostrar_info_eventos(ligar: bool) -> void:
+	if ligar and not is_instance_valid(info_eventos):
+		info_eventos = DebugEventos.new()
+		info_eventos.name = "DebugEventos"
+		var main = gm.get_node_or_null("/root/Main")
+		(main if main else gm).add_child(info_eventos)
+	if is_instance_valid(info_eventos):
+		info_eventos.mundo = mundo()
+		info_eventos.visible = ligar
+
+func info_eventos_visivel() -> bool:
+	return is_instance_valid(info_eventos) and info_eventos.visible
 
 ## A bruxa deixa de colidir com tudo, mas continua sendo detectada pelas áreas.
 func player_atravessa(ligar: bool) -> void:

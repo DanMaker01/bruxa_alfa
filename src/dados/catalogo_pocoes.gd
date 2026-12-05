@@ -22,11 +22,14 @@ static var _jogo: CatalogoPocoes = null
 static var _jogador: CatalogoPocoes = null
 
 
-## Distância de Frobenius entre duas matrizes 5x5: raiz da soma dos quadrados das diferenças.
+## Distância de Frobenius entre duas matrizes 6x6 homogêneas (5x5 antigas valem com b = 0):
+## raiz da soma dos quadrados das diferenças. O empurrão entra em unidades de traço, então uma
+## poção com empurrão fica longe de qualquer uma sem (categorias à parte).
 static func distancia(a: Array, b: Array) -> float:
+	var n := CalculadoraPocao.N
 	var soma := 0.0
-	for i in 5:
-		for j in 5:
+	for i in n:
+		for j in n:
 			var va: float = float(a[i][j]) if i < a.size() and j < a[i].size() else (1.0 if i == j else 0.0)
 			var vb: float = float(b[i][j]) if i < b.size() and j < b[i].size() else (1.0 if i == j else 0.0)
 			soma += (va - vb) * (va - vb)
@@ -148,7 +151,8 @@ static func registrar(nome: String, A: Array, descricao: String = "") -> void:
 	ref.nome = nome
 	ref.descricao = descricao
 	var A_tipada: Array[PackedFloat32Array] = []
-	for linha in A:
+	var M: Array = CalculadoraPocao.homogenea(A)
+	for linha in (M if not M.is_empty() else CalculadoraPocao.identidade()):
 		A_tipada.append(PackedFloat32Array(linha))
 	ref.A = A_tipada
 	_jogador.pocoes.append(ref)

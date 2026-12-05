@@ -7,6 +7,8 @@ class_name PainelMenu
 extends PanelContainer
 
 signal fechou
+## Um save foi apagado (o menu atualiza o botão Carregar).
+signal saves_mudaram
 
 const ARQ_OPCOES := "user://opcoes.cfg"
 const COR_FUNDO := Estilo.FUNDO_MENU
@@ -52,6 +54,13 @@ static func estilo_carta(b: Button) -> void:
 	b.add_theme_color_override("font_hover_color", Color(1.0, 0.95, 0.8))
 	b.add_theme_color_override("font_pressed_color", Color(1.0, 0.9, 0.6))
 	b.add_theme_color_override("font_disabled_color", Color(0.6, 0.58, 0.55))
+
+## Liga/desliga um botão do menu; desligado fica bem apagado (ex.: Carregar sem nenhum save).
+static func ligar(b: Button, sim: bool) -> void:
+	if b == null:
+		return
+	b.disabled = not sim
+	b.modulate.a = 1.0 if sim else 0.4
 
 static func rotulo(texto: String, tam: int, cor: Color = COR_TEXTO) -> Label:
 	var l := Label.new()
@@ -119,7 +128,11 @@ func _apagar(nome: String, b: Button) -> void:
 	SaveJogo.apagar(nome)
 	var linha := b.get_parent()
 	if linha:
+		var lista := linha.get_parent()
 		linha.queue_free()
+		if lista and not SaveJogo.existe_algum():
+			lista.add_child(rotulo("Nenhum jogo salvo ainda.", 22, COR_SUAVE))
+	saves_mudaram.emit()
 
 
 ## Opções de som.

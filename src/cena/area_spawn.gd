@@ -86,6 +86,31 @@ func _ready() -> void:
 		add_child(no)
 		_copias.append(no)
 
+## Cópias no mapa agora (não coletadas).
+func disponiveis() -> int:
+	return _indices_no_mapa().size()
+
+func _indices_no_mapa() -> Array:
+	var out: Array = []
+	if _gt == null:
+		return out
+	for i in range(_copias.size()):
+		var no = _copias[i]
+		if is_instance_valid(no) and _dados.renasce[i] < 0.0 and _gt.get_self_var(no.chave_self(), LETRA_COLETADO) < 1.0:
+			out.append(i)
+	return out
+
+## Coleta uma cópia sem a bruxa encostar (ex.: alguém pega para ela; comando CmdColherSpawn).
+## A cópia some (página "coletado") e o cooldown começa como numa coleta normal.
+## Devolve false se não há nenhuma no mapa agora.
+func colher() -> bool:
+	var livres := _indices_no_mapa()
+	if livres.is_empty():
+		return false
+	var i: int = livres.pick_random()
+	_gt.set_self_var(_copias[i].chave_self(), LETRA_COLETADO, 1.0)
+	return true
+
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint() or _gt == null:
 		return

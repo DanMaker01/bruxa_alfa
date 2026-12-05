@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://dkw5y5gsrn515" path="res://src/dados/comandos/cmd_esperar.gd" id="10_esp"]
 [ext_resource type="SpriteFrames" path="res://animacoes/veu3.tres" id="11_djp1k"]
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="12_xpbed"]
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="x0"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="x0"]
 
 [sub_resource type="Resource" id="C_trava"]
 script = ExtResource("7_player")

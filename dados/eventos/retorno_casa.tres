@@ -9,6 +9,14 @@
 [ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="6_ns1jd"]
 [ext_resource type="Script" uid="uid://7xxa8u611ha0" path="res://src/dados/comandos/cmd_mostrar_efeito.gd" id="7_efeito"]
 [ext_resource type="Script" uid="uid://u1lexc30s8be" path="res://src/dados/comandos/cmd_player.gd" id="8_player"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="9_if"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="10_end"]
+[ext_resource type="Script" uid="uid://c7yn4ka3ae65v" path="res://src/dados/comandos/cmd_variavel.gd" id="11_var"]
+[ext_resource type="Script" uid="uid://c8c7nvlca7oyd" path="res://src/dados/comandos/cmd_legenda.gd" id="12_leg"]
+[ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="13_msg"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="14_bruxa"]
+[ext_resource type="Script" uid="uid://dvii04cb4qtqa" path="res://src/dados/comandos/cmd_chamar_evento.gd" id="15_chamar"]
+[ext_resource type="Resource" uid="uid://cxxlax3w1qhuq" path="res://dados/eventos/casamento_cena.tres" id="16_cas"]
 
 [sub_resource type="Resource" id="R_efeito_sai"]
 script = ExtResource("7_efeito")
@@ -61,9 +69,116 @@ acao = 2
 script = ExtResource("5_esp")
 segundos = 0.6
 
+[sub_resource type="Resource" id="C_cas0"]
+script = ExtResource("6_ns1jd")
+variavel = "missao01_casamento"
+
+[sub_resource type="Resource" id="C_r2"]
+script = ExtResource("6_ns1jd")
+variavel = "missao01_resultado"
+valor = 2.0
+
+[sub_resource type="Resource" id="R_if_cas"]
+script = ExtResource("9_if")
+condicao = SubResource("C_cas0")
+
+[sub_resource type="Resource" id="R_if_r2"]
+script = ExtResource("9_if")
+condicao = SubResource("C_r2")
+
+[sub_resource type="Resource" id="R_var_cas"]
+script = ExtResource("11_var")
+variavel = "missao01_casamento"
+valor = 1.0
+
+[sub_resource type="Resource" id="R_legenda"]
+script = ExtResource("12_leg")
+texto = "No dia seguinte..."
+segundos = 2.5
+
+[sub_resource type="Resource" id="R_end_r2"]
+script = ExtResource("10_end")
+
+[sub_resource type="Resource" id="R_end_cas"]
+script = ExtResource("10_end")
+
+[sub_resource type="Resource" id="C_r1"]
+script = ExtResource("6_ns1jd")
+variavel = "missao01_resultado"
+valor = 1.0
+
+[sub_resource type="Resource" id="S_if_cas"]
+script = ExtResource("9_if")
+condicao = SubResource("C_cas0")
+
+[sub_resource type="Resource" id="S_if_r1"]
+script = ExtResource("9_if")
+condicao = SubResource("C_r1")
+
+[sub_resource type="Resource" id="S_travar"]
+script = ExtResource("8_player")
+
+[sub_resource type="Resource" id="S_msg1"]
+script = ExtResource("13_msg")
+personagem = ExtResource("14_bruxa")
+face = "pensando"
+texto = "[pensamento]Ufa, em casa. Amanhã é o casamento da princesa."
+
+[sub_resource type="Resource" id="S_msg2"]
+script = ExtResource("13_msg")
+personagem = ExtResource("14_bruxa")
+face = "pensando"
+texto = "[pensamento]Preciso me arrumar e dormir cedo para não me atrasar."
+
+[sub_resource type="Resource" id="S_esp1"]
+script = ExtResource("5_esp")
+segundos = 0.4
+
+[sub_resource type="Resource" id="S_fade_sai"]
+script = ExtResource("3_fade")
+tempo = 0.8
+
+[sub_resource type="Resource" id="S_var"]
+script = ExtResource("11_var")
+variavel = "missao01_casamento"
+valor = 1.0
+
+[sub_resource type="Resource" id="S_tele"]
+script = ExtResource("4_tele")
+mapa = "res://mapas/mapa_cidadeA_in03.tscn"
+posicao = Vector2(360, 455)
+direcao = 2
+
+[sub_resource type="Resource" id="S_esp2"]
+script = ExtResource("5_esp")
+segundos = 0.5
+
+[sub_resource type="Resource" id="S_legenda"]
+script = ExtResource("12_leg")
+texto = "No dia seguinte..."
+segundos = 2.5
+
+[sub_resource type="Resource" id="S_fade_entra"]
+script = ExtResource("3_fade")
+tipo = 1
+
+[sub_resource type="Resource" id="S_chamar"]
+script = ExtResource("15_chamar")
+evento = ExtResource("16_cas")
+
+[sub_resource type="Resource" id="S_destravar"]
+script = ExtResource("8_player")
+acao = 1
+
+[sub_resource type="Resource" id="S_end_r1"]
+script = ExtResource("10_end")
+
+[sub_resource type="Resource" id="S_end_cas"]
+script = ExtResource("10_end")
+
 [sub_resource type="Resource" id="P_1"]
 script = ExtResource("1_pag")
-comandos = Array[ExtResource("2_cmd")]([SubResource("R_efeito_sai"), SubResource("R_esp_sumir"), SubResource("R_sumir"), SubResource("R_esp_sumida"), SubResource("R_fade_sai"), SubResource("R_tele"), SubResource("R_esp"), SubResource("R_fade_entra"), SubResource("R_efeito_chega"), SubResource("R_esp_aparecer"), SubResource("R_aparecer"), SubResource("R_esp_fim")])
+comandos = Array[ExtResource("2_cmd")]([SubResource("R_efeito_sai"), SubResource("R_esp_sumir"), SubResource("R_sumir"), SubResource("R_esp_sumida"), SubResource("R_fade_sai"), SubResource("R_tele"), SubResource("R_esp"), SubResource("R_if_cas"), SubResource("R_if_r2"), SubResource("R_var_cas"), SubResource("R_legenda"), SubResource("R_end_r2"), SubResource("R_end_cas"), SubResource("R_fade_entra"), SubResource("R_efeito_chega"), SubResource("R_esp_aparecer"), SubResource("R_aparecer"), SubResource("R_esp_fim"), SubResource("S_if_cas"), SubResource("S_if_r1"), SubResource("S_travar"), SubResource("S_msg1"), SubResource("S_msg2"), SubResource("S_esp1"), SubResource("S_fade_sai"), SubResource("S_var"), SubResource("S_tele"), SubResource("S_esp2"), SubResource("S_legenda"), SubResource("S_fade_entra"), SubResource("S_chamar"), SubResource("S_destravar"), SubResource("S_end_r1"), SubResource("S_end_cas")])
 
 [resource]
 script = ExtResource("6_ev")

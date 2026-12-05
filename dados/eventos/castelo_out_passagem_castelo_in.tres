@@ -52,28 +52,7 @@ sprite_frames = ExtResource("6_c73iu")
 animacao = "parado"
 comandos = Array[ExtResource("2_emph2")]([SubResource("F_porta_abre1"), SubResource("F_porta_som1"), SubResource("F_porta_esp1"), SubResource("Resource_gtgoe"), SubResource("Resource_nu856"), SubResource("Resource_w3dfx"), SubResource("Resource_ir5gl")])
 
-[sub_resource type="Resource" id="T_1"]
-script = ExtResource("Tx0")
-texto = "Um cartaz na porta: \"Fechado. Estão todos na igreja, no casamento da princesa.\""
-
-[sub_resource type="Resource" id="T_2"]
-script = ExtResource("Tx0")
-personagem = ExtResource("Tx1")
-texto = "Hunf. E eu nem fui convidada."
-
-[sub_resource type="Resource" id="T_3"]
-script = ExtResource("6_emph2")
-variavel = "missao01_casamento"
-valor = 1.0
-
-[sub_resource type="Resource" id="T_4"]
-script = ExtResource("1_yv6gu")
-condicoes = Array[ExtResource("6_emph2")]([SubResource("T_3")])
-sprite_frames = ExtResource("6_c73iu")
-animacao = "parado"
-comandos = Array[ExtResource("2_emph2")]([SubResource("T_1"), SubResource("T_2")])
-
 [resource]
 script = ExtResource("7_whuxi")
 id = "castelo_out_passagem_castelo_in"
-paginas = Array[ExtResource("1_yv6gu")]([SubResource("Resource_q37it"), SubResource("T_4")])
+paginas = Array[ExtResource("1_yv6gu")]([SubResource("Resource_q37it")])

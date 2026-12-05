@@ -19,6 +19,8 @@
 [ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="Cx15"]
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="Cx16"]
 [ext_resource type="Script" uid="uid://dvii04cb4qtqa" path="res://src/dados/comandos/cmd_chamar_evento.gd" id="Px1"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="Vx_if"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="Vx_end"]
 
 [sub_resource type="Resource" id="C_1"]
 script = ExtResource("Cx0")
@@ -265,6 +267,27 @@ texto = "...Obrigado, bruxa."
 script = ExtResource("Cx1")
 segundos = 0.3
 
+[sub_resource type="Resource" id="V_cond"]
+script = ExtResource("20_tbv27")
+variavel = "missao01_veu"
+
+[sub_resource type="Resource" id="V_if"]
+script = ExtResource("Vx_if")
+condicao = SubResource("V_cond")
+
+[sub_resource type="Resource" id="V_esp"]
+script = ExtResource("Cx1")
+segundos = 0.4
+
+[sub_resource type="Resource" id="V_msg"]
+script = ExtResource("Cx4")
+personagem = ExtResource("Cx11")
+face = "pensando"
+texto = "[pensamento]Ainda não peguei o [item]véu[/item] no castelo. Preciso pegar logo."
+
+[sub_resource type="Resource" id="V_end"]
+script = ExtResource("Vx_end")
+
 [sub_resource type="Resource" id="C_43"]
 script = ExtResource("Cx13")
 variavel = "missao01_casamento"
@@ -276,7 +299,7 @@ acao = 1
 
 [sub_resource type="Resource" id="C_45"]
 script = ExtResource("Cx15")
-comandos = Array[ExtResource("Cx14")]([SubResource("C_1"), SubResource("Y_1"), SubResource("C_2"), SubResource("Y_3"), SubResource("Y_4"), SubResource("C_5"), SubResource("C_6"), SubResource("C_7"), SubResource("C_8"), SubResource("C_9"), SubResource("C_10"), SubResource("C_11"), SubResource("Y_5"), SubResource("C_12"), SubResource("C_13"), SubResource("C_14"), SubResource("C_15"), SubResource("C_16"), SubResource("Y_6"), SubResource("Y_7"), SubResource("Y_8"), SubResource("C_18"), SubResource("C_19"), SubResource("C_20"), SubResource("C_22"), SubResource("C_23"), SubResource("C_25"), SubResource("C_26"), SubResource("C_28"), SubResource("C_29"), SubResource("C_30"), SubResource("C_31"), SubResource("C_32"), SubResource("P_2"), SubResource("P_3"), SubResource("P_5"), SubResource("C_33"), SubResource("C_34"), SubResource("C_35"), SubResource("C_36"), SubResource("C_37"), SubResource("C_38"), SubResource("C_39"), SubResource("C_40"), SubResource("C_41"), SubResource("C_42"), SubResource("C_43"), SubResource("C_44")])
+comandos = Array[ExtResource("Cx14")]([SubResource("C_1"), SubResource("Y_1"), SubResource("C_2"), SubResource("Y_3"), SubResource("Y_4"), SubResource("C_5"), SubResource("C_6"), SubResource("C_7"), SubResource("C_8"), SubResource("C_9"), SubResource("C_10"), SubResource("C_11"), SubResource("Y_5"), SubResource("C_12"), SubResource("C_13"), SubResource("C_14"), SubResource("C_15"), SubResource("C_16"), SubResource("Y_6"), SubResource("Y_7"), SubResource("Y_8"), SubResource("C_18"), SubResource("C_19"), SubResource("C_20"), SubResource("C_22"), SubResource("C_23"), SubResource("C_25"), SubResource("C_26"), SubResource("C_28"), SubResource("C_29"), SubResource("C_30"), SubResource("C_31"), SubResource("C_32"), SubResource("P_2"), SubResource("P_3"), SubResource("P_5"), SubResource("C_33"), SubResource("C_34"), SubResource("C_35"), SubResource("C_36"), SubResource("C_37"), SubResource("C_38"), SubResource("C_39"), SubResource("C_40"), SubResource("C_41"), SubResource("C_42"), SubResource("V_if"), SubResource("V_esp"), SubResource("V_msg"), SubResource("V_end"), SubResource("C_43"), SubResource("C_44")])
 
 [resource]
 script = ExtResource("Cx16")

@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="EventoData" format=3]
+
+[ext_resource type="Resource" path="res://dados/falantes/velha.tres" id="E0"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_loja.gd" id="E1"]
+[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E2"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E3"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E4"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E6"]
+[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E7"]
+[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc2.tres" id="E8"]
+[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E9"]
+[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E10"]
+
+[sub_resource type="Resource" id="N_1"]
+script = ExtResource("E1")
+id_loja = "velha_cidadeA"
+personagem = ExtResource("E0")
+estoque = Dictionary[String, int]({
+"cogumelo_palido": 8,
+"cogumelo_brilhante": 3,
+"po_retorno": 3
+})
+ouro_mercador = 60
+margem = 0.2
+
+[sub_resource type="Resource" id="N_2"]
+script = ExtResource("E2")
+tipo = 6
+valor = 0.0
+
+[sub_resource type="Resource" id="N_3"]
+script = ExtResource("E3")
+condicao = SubResource("N_2")
+
+[sub_resource type="Resource" id="N_4"]
+script = ExtResource("E4")
+personagem = ExtResource("E0")
+texto = "Menina! Entre, entre. A casa estava vazia, então ficamos com ela."
+
+[sub_resource type="Resource" id="N_5"]
+script = ExtResource("E4")
+personagem = ExtResource("E0")
+texto = "Trouxe umas coisinhas da masmorra. Se precisar, eu vendo barato. Para você, preço justo."
+
+[sub_resource type="Resource" id="N_6"]
+script = ExtResource("E5")
+escopo = 1
+valor = 1.0
+
+[sub_resource type="Resource" id="N_7"]
+script = ExtResource("E6")
+
+[sub_resource type="Resource" id="N_8"]
+script = ExtResource("E4")
+personagem = ExtResource("E0")
+texto = "O que vai ser hoje?"
+
+[sub_resource type="Resource" id="N_9"]
+script = ExtResource("E4")
+personagem = ExtResource("E0")
+texto = "Volte quando quiser. Tem sempre um chá quente."
+
+[sub_resource type="Resource" id="N_10"]
+script = ExtResource("E7")
+
+[sub_resource type="Resource" id="N_11"]
+script = ExtResource("E2")
+variavel = "masmorra_livre"
+operador = 4
+valor = 1.0
+
+[sub_resource type="Resource" id="N_12"]
+script = ExtResource("E7")
+condicoes = Array[ExtResource("E2")]([SubResource("N_11")])
+sprite_frames = ExtResource("E8")
+comandos = Array[ExtResource("E9")]([SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_1"), SubResource("N_9")])
+
+[resource]
+script = ExtResource("E10")
+id = "cidadeA_in01_velha"
+paginas = Array[ExtResource("E7")]([SubResource("N_10"), SubResource("N_12")])

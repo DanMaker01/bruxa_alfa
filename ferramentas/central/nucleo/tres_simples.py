@@ -96,8 +96,26 @@ def gravar_campo(t, campo, valor):
     return t[:a] + sec + t[b:]
 
 
+# Matrizes 6x6 homogêneas (como o jogo): p = (O, C, E, A, N, 1). Bloco 5x5 = traços,
+# 6ª coluna = empurrão b, 6ª linha = (0 … 0 1) (outra = projetiva). 5x5 antiga = b 0.
+N = 6
+
+
 def identidade():
-    return [[1.0 if i == j else 0.0 for j in range(5)] for i in range(5)]
+    return [[1.0 if i == j else 0.0 for j in range(N)] for i in range(N)]
+
+
+def homogenea(M):
+    if len(M) == N and all(len(l) == N for l in M):
+        return [list(map(float, l)) for l in M]
+    if len(M) == 5 and all(len(l) == 5 for l in M):
+        return [list(map(float, l)) + [0.0] for l in M] + [[0.0] * 5 + [1.0]]
+    return identidade()
+
+
+def tem_empurrao(M, tol=0.0005):
+    M = homogenea(M)
+    return any(abs(M[i][5]) > tol for i in range(5)) or any(abs(M[5][j]) > tol for j in range(5)) or abs(M[5][5] - 1) > tol
 
 
 def ler_matriz(t, campo="A"):
@@ -105,8 +123,7 @@ def ler_matriz(t, campo="A"):
     if not m:
         return identidade()
     linhas = re.findall(r"PackedFloat32Array\(([^)]*)\)", m.group(1))
-    M = [[float(x) for x in l.split(",")] for l in linhas]
-    return M if len(M) == 5 and all(len(l) == 5 for l in M) else identidade()
+    return homogenea([[float(x) for x in l.split(",")] for l in linhas])
 
 
 def gravar_matriz(t, M, campo="A"):
@@ -122,12 +139,17 @@ def gravar_matriz(t, M, campo="A"):
 
 
 def mult_vetor(M, p):
-    return [sum(M[i][j] * p[j] for j in range(5)) for i in range(5)]
+    """p' = M·(p, 1) dividido pela 6ª coordenada (projetiva; normal = 1)."""
+    M = homogenea(M)
+    u = list(p[:5]) + [1.0]
+    w = sum(M[5][j] * u[j] for j in range(N)) or 1e-4
+    return [sum(M[i][j] * u[j] for j in range(N)) / w for i in range(5)]
 
 
 def descrever_matriz(M, limite=0.005):
     """Frases curtas do que a matriz faz: 'N × 0,56 (cai 44%)', 'C recebe 30% de O'."""
     out = []
+    M = homogenea(M)
     for i, tr in enumerate(TRACOS):
         d = M[i][i]
         if abs(d - 1.0) > limite:
@@ -138,6 +160,11 @@ def descrever_matriz(M, limite=0.005):
         for j, tr2 in enumerate(TRACOS):
             if i != j and abs(M[i][j]) > limite:
                 out.append("%s %s %d%% de %s" % (tr, "recebe" if M[i][j] > 0 else "perde", round(abs(M[i][j]) * 100), tr2))
+    for i, tr in enumerate(TRACOS):
+        if abs(M[i][5]) > limite:
+            out.append("%s %s %.2f (empurrão)" % (tr, "+" if M[i][5] > 0 else "−", abs(M[i][5])))
+    if any(abs(M[5][j]) > limite for j in range(5)) or abs(M[5][5] - 1) > limite:
+        out.append("projetiva: divide por %s" % " + ".join("%.2f·%s" % (M[5][j], (TRACOS + ["1"])[j]) for j in range(6) if abs(M[5][j]) > limite))
     return out or ["não muda nada (identidade)"]
 
 

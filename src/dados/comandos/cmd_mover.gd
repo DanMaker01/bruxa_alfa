@@ -43,6 +43,9 @@ const MEIA_BRUXA: float = 30.0
 @export var direcao: Direcao = Direcao.MANTER
 ## Ligado: este evento espera o movimento terminar.
 @export var esperar: bool = true
+## Bruxa: vai correndo, com o dash no começo (como no jogo), na velocidade da corrida.
+## Use com velocidade 0.
+@export var correr: bool = false
 
 func to_dict() -> Dictionary:
 	var quem := "bruxa" if alvo == Alvo.BRUXA else evento
@@ -68,6 +71,10 @@ func _bruxa(interp, ev) -> int:
 	if alvo_x == null:
 		return AVANCAR
 	im.move_to_position(alvo_x, player.global_position.y, velocidade)
+	if correr and velocidade <= 0.0 and player.has_method("iniciar_dash"):
+		var dx: float = float(alvo_x) - player.global_position.x
+		if absf(dx) > 3.0:
+			player.iniciar_dash(1 if dx > 0.0 else -1)
 	if esperar:
 		ev.pause("move")
 		ev.move_target_ref = weakref(player)
@@ -153,6 +160,7 @@ func _validate_property(property: Dictionary) -> void:
 		"ate_evento", "lado": mostrar = destino == Destino.ATE_EVENTO
 		"deslocamento": mostrar = destino == Destino.DESLOCAR
 		"velocidade", "direcao", "esperar": mostrar = destino != Destino.PARAR
+		"correr": mostrar = alvo == Alvo.BRUXA and destino != Destino.PARAR
 		_: return
 	if not mostrar:
 		property.usage = PROPERTY_USAGE_STORAGE

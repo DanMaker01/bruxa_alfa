@@ -6,4 +6,4 @@
 script = ExtResource("2_ref")
 nome = "Poção Proibida (sem O, E)"
 descricao = "Apaga abertura e extroversão de quem bebe. Proibida. (nome provisório)"
-A = Array[PackedFloat32Array]([PackedFloat32Array(0, 0, 0, 0, 0), PackedFloat32Array(0, 1, 0, 0, 0), PackedFloat32Array(0, 0, 0, 0, 0), PackedFloat32Array(0, 0, 0, 1, 0), PackedFloat32Array(0, 0, 0, 0, 1)])
+A = Array[PackedFloat32Array]([PackedFloat32Array(0, 0, 0, 0, 0, 0), PackedFloat32Array(0, 1, 0, 0, 0, 0), PackedFloat32Array(0, 0, 0, 0, 0, 0), PackedFloat32Array(0, 0, 0, 1, 0, 0), PackedFloat32Array(0, 0, 0, 0, 1, 0), PackedFloat32Array(0, 0, 0, 0, 0, 1)])

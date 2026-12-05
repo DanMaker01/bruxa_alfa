@@ -120,7 +120,7 @@ func _set_achatar(v: float) -> void:
 # =============================================================================
 # CARTA PRONTA (para reaproveitar fora do HUD)
 # =============================================================================
-const SPRITE_CARTA := "res://assets/ui/hud_frame2.png"
+const SPRITE_CARTA := "res://assets/ui/cartas/hud_frame2.png"
 const SCRIPT_PENTAGRAMA := "res://src/ui/pentagrama_verso.gd"
 const COR_FUNDO := Color(0.1, 0.1, 0.15, 1)
 

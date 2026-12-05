@@ -20,7 +20,8 @@ from nucleo.visual import GraficoLinhas, Histograma, MatrizGrade, VERDE, VERMELH
 
 TITULO = "Balanceamento"
 ## Jogadora ruim: reage devagar, lê mal a chama, deixa passar muito e erra bastante o tempo.
-JOGADORA_RUIM = {"cliques_s": 2.0, "reacao": 0.5, "ruido": 0.12, "folga": 5.0, "sigma_seg": 6.0, "vies_seg": 2.0}
+## (reação acima de ~0,45 s ou menos de 2,5 cliques/s ela não firma a chama branca a tempo e a calma_profunda passa do ponto)
+JOGADORA_RUIM = {"cliques_s": 2.5, "reacao": 0.4, "ruido": 0.12, "folga": 5.0, "sigma_seg": 4.0, "vies_seg": 1.5}
 NIVEIS_CIS = [("sem cisalhamento", 0.0, 0.0), ("cisalhamento ±1%", 0.005, 0.01),
               ("cisalhamento ±2%", 0.01, 0.02), ("cisalhamento ±4%", 0.02, 0.04)]
 
@@ -70,7 +71,7 @@ class Aba(W.QWidget):
         self.jog = W.QComboBox()
         self.jog.addItems(["jogadora perfeita", "jogadora calibrada", "jogadora ruim"])
         self.jog.setToolTip("perfeita: faz tudo no tempo e na chama certos\ncalibrada: erra como a jogadora medida (reação, ruído na chama, tempo)\n"
-                            "ruim: reage devagar (0,5 s), lê mal a chama (±12%), deixa passar 5 °C, erra o tempo (±6 s, atrasa 2 s)")
+                            "ruim: 2,5 cliques/s, reage devagar (0,4 s), lê mal a chama (±12%), deixa passar 5 °C, erra o tempo (±4 s, atrasa 1,5 s)")
         self.jog.currentIndexChanged.connect(self.rodar)
         h.addWidget(self.jog)
         self.semente = W.QSpinBox(minimum=1, maximum=9999, value=1, prefix="jogada nº ")

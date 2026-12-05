@@ -248,8 +248,10 @@ func _caber(rotulo: Control, fonte: int) -> void:
 		_caber_rico(rotulo, fonte)
 		return
 	var lbl: Label = rotulo
-	await get_tree().process_frame   # espera o layout dar tamanho ao botão
-	if not is_instance_valid(lbl) or lbl.size.x <= 1.0:
+	# espera o layout dar tamanho ao botão. Se as opções aparecem com a carta ainda
+	# virando (face escondida), o layout só acontece depois: sem esperar, o texto ficava
+	# com a margem de dentro maior que o botão e sumia (opções pretas, sem texto).
+	if not await _esperar_layout(lbl):
 		return
 	var f: Font = lbl.get_theme_font("font")
 	var tam := fonte
@@ -272,8 +274,7 @@ func _caber(rotulo: Control, fonte: int) -> void:
 
 ## Mesmo que _caber, para o texto com cores (mede o texto sem as tags).
 func _caber_rico(r: RichTextLabel, fonte: int) -> void:
-	await get_tree().process_frame
-	if not is_instance_valid(r) or r.size.x <= 1.0:
+	if not await _esperar_layout(r):
 		return
 	var f: Font = r.get_theme_font("normal_font")
 	var puro: String = r.get_parsed_text()
@@ -282,6 +283,18 @@ func _caber_rico(r: RichTextLabel, fonte: int) -> void:
 		tam -= 1
 	for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
 		r.add_theme_font_size_override(k, tam)
+
+## Espera (até ~2 s) o rótulo estar visível e com tamanho. false se ele sumiu antes.
+func _esperar_layout(c: Control) -> bool:
+	for _i in 120:
+		await get_tree().process_frame
+		if not is_instance_valid(c):
+			return false
+		var pai := c.get_parent() as Control   # o botão (o rótulo pode ter altura 0 com a margem)
+		if c.is_visible_in_tree() and pai and pai.size.x > 1.0 and pai.size.y > 1.0:
+			await get_tree().process_frame   # mais um frame: o tamanho final do botão
+			return is_instance_valid(c)
+	return false
 
 func _limpar_opcoes() -> void:
 	for child in options_container.get_children():

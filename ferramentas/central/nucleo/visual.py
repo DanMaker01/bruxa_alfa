@@ -33,8 +33,12 @@ def cor_matriz(v, ref):
 
 
 class MatrizGrade(W.QWidget):
-    """Matriz A 5x5. Linha = traço que muda (O'...), coluna = traço de origem."""
+    """Matriz A 6x6 homogênea. Linha = traço que muda (O'...), coluna = traço de origem.
+    A 6ª coluna ("1") é o empurrão b (soma fixa no traço); a 6ª linha fica (0 … 0 1), e mexer
+    nela torna a poção projetiva (divide pela 6ª coordenada). Fundo azulado = parte do empurrão.
+    No jogo só aparece o bloco 5x5."""
     mudou = QtCore.Signal()
+    N = 6
 
     def __init__(self, editavel=True, largura=86):
         super().__init__()
@@ -44,16 +48,20 @@ class MatrizGrade(W.QWidget):
         g.setVerticalSpacing(3)
         self.caixas = []
         self._carregando = False
-        for j, tr in enumerate(TRACOS):
+        cols = list(TRACOS) + ["1"]
+        for j, tr in enumerate(cols):
             l = W.QLabel(tr, alignment=QtCore.Qt.AlignCenter)
-            l.setStyleSheet("font-weight:bold")
+            l.setStyleSheet("font-weight:bold" + ("; color:#5c8dd6" if j == 5 else ""))
+            l.setToolTip("empurrão b: soma fixa em cada traço" if j == 5 else "")
             g.addWidget(l, 0, j + 1)
-        for i, tr in enumerate(TRACOS):
-            l = W.QLabel(tr + "'")
-            l.setStyleSheet("font-weight:bold")
+        for i, tr in enumerate(cols):
+            l = W.QLabel(tr + "'" if i < 5 else "1")
+            l.setStyleSheet("font-weight:bold" + ("; color:#5c8dd6" if i == 5 else ""))
+            if i == 5:
+                l.setToolTip("última linha: (0 0 0 0 0 1) normal; outra = projetiva")
             g.addWidget(l, i + 1, 0)
             linha = []
-            for j in range(5):
+            for j in range(self.N):
                 c = W.QDoubleSpinBox()
                 c.setRange(-10, 10)
                 c.setDecimals(4)
@@ -66,8 +74,8 @@ class MatrizGrade(W.QWidget):
                 g.addWidget(c, i + 1, j + 1)
                 linha.append(c)
             self.caixas.append(linha)
-        g.setColumnStretch(6, 1)
-        g.setRowStretch(6, 1)
+        g.setColumnStretch(self.N + 1, 1)
+        g.setRowStretch(self.N + 1, 1)
         self.setSizePolicy(W.QSizePolicy.Maximum, W.QSizePolicy.Maximum)
 
     def _mudou(self):
@@ -76,21 +84,24 @@ class MatrizGrade(W.QWidget):
             self.mudou.emit()
 
     def _colorir(self):
-        for i in range(5):
-            for j in range(5):
+        for i in range(self.N):
+            for j in range(self.N):
                 cor = cor_matriz(self.caixas[i][j].value(), 1.0 if i == j else 0.0)
-                self.caixas[i][j].setStyleSheet("color: %s; font-weight: bold;" % cor.name() if cor else "")
+                fundo = "background:#dfe8f7;" if (i == 5 or j == 5) else ""
+                self.caixas[i][j].setStyleSheet(fundo + ("color: %s; font-weight: bold;" % cor.name() if cor else ""))
 
     def definir(self, M):
+        from nucleo.tres_simples import homogenea
+        M = homogenea(M)
         self._carregando = True
-        for i in range(5):
-            for j in range(5):
+        for i in range(self.N):
+            for j in range(self.N):
                 self.caixas[i][j].setValue(M[i][j])
         self._carregando = False
         self._colorir()
 
     def valor(self):
-        return [[self.caixas[i][j].value() for j in range(5)] for i in range(5)]
+        return [[self.caixas[i][j].value() for j in range(self.N)] for i in range(self.N)]
 
 
 class Pentagrama(W.QWidget):

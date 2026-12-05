@@ -28,7 +28,7 @@ from nucleo import navegar
 from nucleo.tres_simples import achar_projeto
 
 # ordem das abas (módulos em abas/)
-ABAS = ["personalidades", "itens", "catalogo", "receitas", "eventos", "falas", "flags", "onde_usado", "mapas",
+ABAS = ["personalidades", "itens", "catalogo", "receitas", "eventos", "falas", "flags", "onde_usado", "mapas", "editor_mapa",
         "mercadores", "chamas", "balanceamento", "calibracao", "verificacao", "projeto"]
 
 

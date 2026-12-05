@@ -3,7 +3,7 @@
 #          evento citado por nome que não existe, label que não existe, receita com item/chama errados.
 #   aviso: item/personalidade fora do banco.tres, travessão (—) nos textos, fala vazia, espaço duplo,
 #          item sem ícone, opções sem label, variável não declarada / que ninguém muda ou testa,
-#          face que o personagem não tem.
+#          face que o personagem não tem, matriz que não é 6x6.
 #   info:  evento que não está em nenhum mapa e ninguém chama.
 # Duplo clique abre o evento na aba Eventos. Só leitura: corrige-se nas outras abas ou no Godot.
 import glob
@@ -48,6 +48,13 @@ def verificar(raiz, I):
     for p in glob.glob(os.path.join(raiz, "dados", "itens", "*.tres")):
         if not re.search(r"^icone = ", ind._ler(p), re.M):
             add("aviso", rel(p), "", "item sem ícone")
+    # matrizes: o jogo usa 6x6 homogênea (5x5 antiga ainda funciona, com empurrão 0)
+    for p in glob.glob(os.path.join(raiz, "dados", "itens", "*.tres")) + glob.glob(os.path.join(raiz, "dados", "pocoes", "**", "*.tres"), recursive=True):
+        m = re.search(r"^A = Array\[PackedFloat32Array\]\(\[(.*)\]\)$", ind._ler(p), re.M)
+        if m:
+            linhas = re.findall(r"PackedFloat32Array\(([^)]*)\)", m.group(1))
+            if not (len(linhas) == 6 and all(len(l.split(",")) == 6 for l in linhas)):
+                add("aviso", rel(p), "A", "matriz %dx%d (o jogo usa 6x6; 5x5 vale com empurrão 0)" % (len(linhas), len(linhas[0].split(",")) if linhas else 0))
     for p in glob.glob(os.path.join(raiz, "dados", "**", "*.tres"), recursive=True):
         if os.sep + "eventos" + os.sep in p:
             continue

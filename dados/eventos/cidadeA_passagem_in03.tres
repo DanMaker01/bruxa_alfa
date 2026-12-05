@@ -86,26 +86,7 @@ sprite_frames = ExtResource("6_5rdbs")
 animacao = "parado"
 comandos = Array[ExtResource("2_i7745")]([SubResource("K_5"), SubResource("K_6")])
 
-[sub_resource type="Resource" id="H_2"]
-script = ExtResource("Kx1")
-personagem = ExtResource("Kx0")
-face = "pensando"
-texto = "[pensamento]Melhor não. Se o padre me vir, me entrega aos guardas."
-
-[sub_resource type="Resource" id="H_4"]
-script = ExtResource("6_i7745")
-variavel = "missao01_resultado"
-operador = 4
-valor = 3.0
-
-[sub_resource type="Resource" id="H_5"]
-script = ExtResource("1_8t4w6")
-condicoes = Array[ExtResource("6_i7745")]([SubResource("H_4")])
-sprite_frames = ExtResource("6_5rdbs")
-animacao = "parado"
-comandos = Array[ExtResource("2_i7745")]([SubResource("H_2")])
-
 [resource]
 script = ExtResource("7_kx00b")
 id = "cidadeA_passagem_in03"
-paginas = Array[ExtResource("1_8t4w6")]([SubResource("Resource_2rdoq"), SubResource("K_7"), SubResource("H_5")])
+paginas = Array[ExtResource("1_8t4w6")]([SubResource("Resource_2rdoq"), SubResource("K_7")])

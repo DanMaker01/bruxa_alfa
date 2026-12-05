@@ -11,12 +11,20 @@
 [ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="9_6gxk4"]
 [ext_resource type="Script" uid="uid://7c1614u5xl4b" path="res://src/dados/comandos/cmd_fade.gd" id="11_ms7j5"]
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="12_vhbs4"]
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="x0"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="x0"]
 [ext_resource type="Resource" path="res://dados/falantes/guarda1.tres" id="x1"]
 [ext_resource type="Resource" path="res://dados/falantes/guarda2.tres" id="x2"]
 [ext_resource type="Script" uid="uid://cc12gv2ef2ya0" path="res://src/dados/comandos/cmd_direcao.gd" id="x3"]
 [ext_resource type="Script" uid="uid://7xxa8u611ha0" path="res://src/dados/comandos/cmd_mostrar_efeito.gd" id="x_efeito"]
 [ext_resource type="Script" uid="uid://bnrknn0lpp5ss" path="res://src/dados/comandos/cmd_teleportar.gd" id="x_tele"]
+[ext_resource type="Resource" path="res://dados/itens/po_retorno.tres" id="18_qwzmu"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="19_3expv"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="20_5lmiu"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="21_h7dfw"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_goto.gd" id="22_4ncmb"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="23_j8aad"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="24_3p4uj"]
+[ext_resource type="Script" path="res://src/dados/comandos/cmd_item.gd" id="25_3gtvl"]
 
 [sub_resource type="Resource" id="Resource_eqdgj"]
 script = ExtResource("1_77afe")
@@ -28,6 +36,7 @@ script = ExtResource("6_ui7tj")
 [sub_resource type="Resource" id="Resource_fenex"]
 script = ExtResource("4_fa4c3")
 metadata/_custom_type_script = "uid://dkw5y5gsrn515"
+segundos = 0.3
 
 [sub_resource type="Resource" id="Resource_sjcg8"]
 script = ExtResource("5_kglhu")
@@ -94,13 +103,8 @@ metadata/_custom_type_script = "uid://dkw5y5gsrn515"
 [sub_resource type="Resource" id="Resource_kfwn1"]
 script = ExtResource("9_6gxk4")
 personagem = ExtResource("x0")
-texto = "Ah!! Espera aí... eu tinha uma [item]Poção do Retorno[/item] aqui no bolso. Veio em boa hora!"
+texto = "Ah!! Espera aí... eu tenho uma [item]Poção do Retorno[/item] aqui no bolso."
 metadata/_custom_type_script = "uid://8liac65hmnnq"
-
-[sub_resource type="Resource" id="Resource_4dar8"]
-script = ExtResource("4_fa4c3")
-segundos = 0.6999999999999776
-metadata/_custom_type_script = "uid://dkw5y5gsrn515"
 
 [sub_resource type="Resource" id="Resource_fa4c3"]
 script = ExtResource("x_efeito")
@@ -345,11 +349,148 @@ metadata/_custom_type_script = "uid://baglqudsvyyrb"
 script = ExtResource("3_kfwn1")
 variavel = "missao01_veu"
 
+[sub_resource type="Resource" id="Resource_ivs1k"]
+script = ExtResource("3_kfwn1")
+tipo = 7
+operador = 4
+valor = 1.0
+variavel = "Poção do Retorno*"
+
+[sub_resource type="Resource" id="Resource_ilw5g"]
+script = ExtResource("19_3expv")
+condicao = SubResource("Resource_ivs1k")
+
+[sub_resource type="Resource" id="Resource_qcdd9"]
+script = ExtResource("20_5lmiu")
+personagem = ExtResource("x0")
+pergunta = "(Uso a Poção do Retorno?)"
+opcoes = Array[String](["Usar a poção.", "Não."])
+labels = Array[String](["usar", "preso"])
+
+[sub_resource type="Resource" id="Resource_gcx9h"]
+script = ExtResource("21_h7dfw")
+
+[sub_resource type="Resource" id="Resource_exb9a"]
+script = ExtResource("22_4ncmb")
+label = "preso"
+
+[sub_resource type="Resource" id="Resource_ubhlo"]
+script = ExtResource("23_j8aad")
+
+[sub_resource type="Resource" id="Resource_5cudy"]
+script = ExtResource("24_3p4uj")
+nome = "usar"
+
+[sub_resource type="Resource" id="Resource_d78ns"]
+script = ExtResource("25_3gtvl")
+acao = 1
+quantidade = 1
+nome_item = "Poção do Retorno*"
+
+[sub_resource type="Resource" id="Resource_inm8d"]
+script = ExtResource("9_6gxk4")
+personagem = ExtResource("x0")
+texto = "Veio em boa hora!"
+
+[sub_resource type="Resource" id="Resource_2sqeq"]
+script = ExtResource("4_fa4c3")
+segundos = 0.7
+
+[sub_resource type="Resource" id="Resource_fyw5d"]
+script = ExtResource("22_4ncmb")
+label = "fim"
+
+[sub_resource type="Resource" id="Resource_wceyz"]
+script = ExtResource("24_3p4uj")
+nome = "preso"
+
+[sub_resource type="Resource" id="Resource_ts7ja"]
+script = ExtResource("8_261ie")
+variavel = "missao01_guardas_perseguem"
+valor = 1.0
+
+[sub_resource type="Resource" id="Resource_fkr5a"]
+script = ExtResource("5_kglhu")
+alvo = 1
+evento = "castelo_in03_guarda1"
+x = 544
+velocidade = 150.0
+esperar = false
+
+[sub_resource type="Resource" id="Resource_hrjm3"]
+script = ExtResource("5_kglhu")
+alvo = 1
+evento = "castelo_in03_guarda2"
+x = 432
+velocidade = 150.0
+
+[sub_resource type="Resource" id="Resource_bntq6"]
+script = ExtResource("9_6gxk4")
+personagem = ExtResource("x1")
+texto = "Achei! A bruxa está aqui!"
+posicao = 100.0
+
+[sub_resource type="Resource" id="Resource_cxvse"]
+script = ExtResource("9_6gxk4")
+personagem = ExtResource("x2")
+texto = "Para a masmorra com ela."
+posicao = 50.0
+
+[sub_resource type="Resource" id="Resource_28g6f"]
+script = ExtResource("4_fa4c3")
+segundos = 0.5
+
+[sub_resource type="Resource" id="Resource_y29gv"]
+script = ExtResource("11_ms7j5")
+tempo = 1.0
+
+[sub_resource type="Resource" id="Resource_folsh"]
+script = ExtResource("x_tele")
+mapa = "res://mapas/mapa_castelo_in04.tscn"
+posicao = Vector2(1700, 450)
+direcao = 2
+
+[sub_resource type="Resource" id="Resource_6wd8t"]
+script = ExtResource("4_fa4c3")
+segundos = 0.4
+
+[sub_resource type="Resource" id="Resource_niv8a"]
+script = ExtResource("11_ms7j5")
+tipo = 1
+tempo = 0.8
+
+[sub_resource type="Resource" id="Resource_p5xuj"]
+script = ExtResource("8_261ie")
+variavel = "missao01_guardas_perseguem"
+valor = 0.0
+
+[sub_resource type="Resource" id="Resource_f98ie"]
+script = ExtResource("6_ui7tj")
+acao = 1
+
+[sub_resource type="Resource" id="Resource_ur4hw"]
+script = ExtResource("9_6gxk4")
+personagem = ExtResource("x0")
+texto = "Presa... Tenho que achar um jeito de sair daqui."
+
+[sub_resource type="Resource" id="Resource_6a8zi"]
+script = ExtResource("24_3p4uj")
+nome = "fim"
+
+[sub_resource type="Resource" id="Resource_9ldvm"]
+script = ExtResource("5_kglhu")
+x = 620.0
+correr = true
+
+[sub_resource type="Resource" id="Resource_xyhs7"]
+script = ExtResource("4_fa4c3")
+segundos = 0.35
+
 [sub_resource type="Resource" id="Resource_e36sc"]
 script = ExtResource("1_77afe")
 condicoes = Array[ExtResource("3_kfwn1")]([SubResource("Resource_y53hh"), SubResource("R_veu0")])
 gatilho = 2
-comandos = Array[ExtResource("2_nuod5")]([SubResource("F_trava"), SubResource("Resource_fenex"), SubResource("Resource_sjcg8"), SubResource("Resource_trixx"), SubResource("Resource_c5goq"), SubResource("V_esp_a"), SubResource("Resource_u3okc"), SubResource("V_esp_b"), SubResource("Resource_tss05"), SubResource("Resource_830pm"), SubResource("Resource_mjxjf"), SubResource("Resource_77afe"), SubResource("Resource_nuod5"), SubResource("Resource_aeogb"), SubResource("Resource_2l5rc"), SubResource("Resource_kfwn1"), SubResource("Resource_4dar8"), SubResource("Resource_fa4c3"), SubResource("E_esp_a"), SubResource("Resource_kglhu"), SubResource("E_esp_b"), SubResource("Resource_ui7tj"), SubResource("Resource_h5phe"), SubResource("Resource_261ie"), SubResource("Resource_6gxk4"), SubResource("Resource_lgiqq"), SubResource("O_1"), SubResource("O_2"), SubResource("O_3"), SubResource("O_4"), SubResource("O_5"), SubResource("O_6"), SubResource("O_7"), SubResource("O_8"), SubResource("O_9"), SubResource("O_10"), SubResource("O_11"), SubResource("O_12"), SubResource("O_13"), SubResource("O_14"), SubResource("Resource_ms7j5"), SubResource("Resource_vhbs4"), SubResource("Q_1"), SubResource("Q_2"), SubResource("Q_3"), SubResource("Q_4"), SubResource("Q_5"), SubResource("Q_6"), SubResource("Q_7"), SubResource("Q_8"), SubResource("Q_9"), SubResource("Resource_2wpu5"), SubResource("F_tele"), SubResource("F_esp"), SubResource("F_fade"), SubResource("R_esp_volta"), SubResource("R_efeito"), SubResource("R_esp_a"), SubResource("F_mostra"), SubResource("R_esp_b"), SubResource("F_destrava"), SubResource("F_esp2"), SubResource("F_msg1"), SubResource("F_msg2"), SubResource("F_var")])
+comandos = Array[ExtResource("2_nuod5")]([SubResource("F_trava"), SubResource("Resource_fenex"), SubResource("Resource_9ldvm"), SubResource("Resource_xyhs7"), SubResource("Resource_sjcg8"), SubResource("Resource_trixx"), SubResource("Resource_c5goq"), SubResource("V_esp_a"), SubResource("Resource_u3okc"), SubResource("V_esp_b"), SubResource("Resource_tss05"), SubResource("Resource_ilw5g"), SubResource("Resource_kfwn1"), SubResource("Resource_qcdd9"), SubResource("Resource_gcx9h"), SubResource("Resource_830pm"), SubResource("Resource_mjxjf"), SubResource("Resource_77afe"), SubResource("Resource_nuod5"), SubResource("Resource_aeogb"), SubResource("Resource_2l5rc"), SubResource("Resource_exb9a"), SubResource("Resource_ubhlo"), SubResource("Resource_5cudy"), SubResource("Resource_d78ns"), SubResource("Resource_inm8d"), SubResource("Resource_2sqeq"), SubResource("Resource_fa4c3"), SubResource("E_esp_a"), SubResource("Resource_kglhu"), SubResource("E_esp_b"), SubResource("Resource_ui7tj"), SubResource("Resource_h5phe"), SubResource("Resource_261ie"), SubResource("Resource_6gxk4"), SubResource("Resource_lgiqq"), SubResource("O_1"), SubResource("O_2"), SubResource("O_3"), SubResource("O_4"), SubResource("O_5"), SubResource("O_6"), SubResource("O_7"), SubResource("O_8"), SubResource("O_9"), SubResource("O_10"), SubResource("O_11"), SubResource("O_12"), SubResource("O_13"), SubResource("O_14"), SubResource("Resource_ms7j5"), SubResource("Resource_vhbs4"), SubResource("Q_1"), SubResource("Q_2"), SubResource("Q_3"), SubResource("Q_4"), SubResource("Q_5"), SubResource("Q_6"), SubResource("Q_7"), SubResource("Q_8"), SubResource("Q_9"), SubResource("Resource_2wpu5"), SubResource("F_tele"), SubResource("F_esp"), SubResource("F_fade"), SubResource("R_esp_volta"), SubResource("R_efeito"), SubResource("R_esp_a"), SubResource("F_mostra"), SubResource("R_esp_b"), SubResource("F_destrava"), SubResource("F_esp2"), SubResource("F_msg1"), SubResource("F_msg2"), SubResource("F_var"), SubResource("Resource_fyw5d"), SubResource("Resource_wceyz"), SubResource("Resource_ts7ja"), SubResource("Resource_fkr5a"), SubResource("Resource_hrjm3"), SubResource("Resource_bntq6"), SubResource("Resource_cxvse"), SubResource("Resource_28g6f"), SubResource("Resource_y29gv"), SubResource("Resource_folsh"), SubResource("Resource_6wd8t"), SubResource("Resource_niv8a"), SubResource("Resource_p5xuj"), SubResource("Resource_f98ie"), SubResource("Resource_ur4hw"), SubResource("Resource_6a8zi")])
 metadata/_custom_type_script = "uid://gdfc3xl4mcr4"
 
 [resource]
