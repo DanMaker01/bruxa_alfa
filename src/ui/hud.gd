@@ -206,15 +206,27 @@ func _refresh_inventory():
 	
 	_populate_inventory(inventory)
 
+const T_FADE_VAZIO: float = 0.3
+
 func _clear_inventory():
 	"""Remove todos os filhos do container de inventário"""
+	var tem_itens: bool = game_temp != null and not game_temp.get_inventory().is_empty()
 	for child in inventory_container.get_children():
+		if child.has_meta("vazio") and tem_itens:
+			# chegou o primeiro item: "(Inventário vazio)" some com fade em vez de sumir de vez
+			if not child.has_meta("saindo"):
+				child.set_meta("saindo", true)
+				var tw := child.create_tween()
+				tw.tween_property(child, "modulate:a", 0.0, T_FADE_VAZIO)
+				tw.tween_callback(child.queue_free)
+			continue
 		child.queue_free()
 
 func _show_empty_inventory():
 	"""Mostra mensagem de inventário vazio"""
 	var label = Label.new()
 	label.text = "(Inventário vazio)"
+	label.set_meta("vazio", true)
 	label.add_theme_font_size_override("font_size", EMPTY_FONT_SIZE)
 	label.add_theme_color_override("font_color", Color(COR_TEXTO, 0.6))
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -238,6 +250,8 @@ func _populate_inventory(inventory: Dictionary):
 # =============================================================================
 func _linha_do_item(id: String) -> Control:
 	for c in inventory_container.get_children():
+		if c.has_meta("vazio"):
+			continue
 		if c.has_meta("item") and c.get_meta("item") == id and not c.is_queued_for_deletion():
 			return c
 	return null
