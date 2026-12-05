@@ -372,8 +372,8 @@ func _on_item_button_pressed(item_name: String):
 	if _escolha_texto != "":
 		popup_instance.mostrar_acao(_escolha_texto, _terminar_escolha.bind(item_name))
 		item_em_foco.emit(item_name)
-	elif item:
-		popup_instance.mostrar_acao("Usar", _usar_item.bind(item_name))
+	elif item and _pode_usar():
+		popup_instance.mostrar_acao("Usar", _usar_item.bind(item_name))   # no meio de cena: só olhar
 
 ## Abre o inventário para escolher um item. texto_botao: ação no popup (ex.: "Aplicar poção").
 func escolher_item(texto_botao: String) -> void:
@@ -421,6 +421,10 @@ func _terminar_escolha(id: String) -> void:
 	carta_inventario.fechar()
 	set_ativo(_escolha_ativo_antes)
 	item_escolhido.emit(id)
+
+func _pode_usar() -> bool:
+	var interp = game_manager.get_node_or_null("Interpeter") if game_manager else null
+	return interp != null and (not interp.has_method("pode_usar_item") or interp.pode_usar_item())
 
 ## Botão "Usar" do popup: aplica o item na bruxa e roda o efeito dele (se tiver).
 func _usar_item(id: String) -> void:

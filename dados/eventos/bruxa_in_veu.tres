@@ -13,6 +13,11 @@
 [ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="8_rjpy5"]
 [ext_resource type="Script" uid="uid://c7yn4ka3ae65v" path="res://src/dados/comandos/cmd_variavel.gd" id="9_var"]
 [ext_resource type="SpriteFrames" path="res://animacoes/veu_porta1.tres" id="x0"]
+[ext_resource type="Script" uid="uid://7c1614u5xl4b" path="res://src/dados/comandos/cmd_fade.gd" id="F_fade"]
+[ext_resource type="Script" uid="uid://c8c7nvlca7oyd" path="res://src/dados/comandos/cmd_legenda.gd" id="F_leg"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="F_if"]
+[ext_resource type="Script" uid="uid://b2vy54pculhyg" path="res://src/dados/comandos/cmd_else.gd" id="F_else"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="F_end"]
 [ext_resource type="SpriteFrames" path="res://animacoes/veu_porta2.tres" id="x1"]
 [ext_resource type="SpriteFrames" path="res://animacoes/veu_porta3.tres" id="x2"]
 
@@ -94,11 +99,85 @@ valor = 1.0
 script = ExtResource("4_cond")
 variavel = "missao01_guardas_perseguem"
 
+[sub_resource type="Resource" id="FIM_msg"]
+script = ExtResource("8_rjpy5")
+personagem = ExtResource("7_mssvv")
+face = "pensando"
+texto = "[pensamento]Pronto. Agora essa porta pode me levar a muito mais lugares."
+
+[sub_resource type="Resource" id="FIM_esp"]
+script = ExtResource("6_esp")
+segundos = 0.6
+
+[sub_resource type="Resource" id="FIM_fade_sai"]
+script = ExtResource("F_fade")
+tempo = 1.0
+
+[sub_resource type="Resource" id="FIM_leg"]
+script = ExtResource("F_leg")
+texto = "Fim do Capítulo 1"
+segundos = 3.0
+
+[sub_resource type="Resource" id="FIM_fade_entra"]
+script = ExtResource("F_fade")
+tipo = 1
+tempo = 1.0
+
+[sub_resource type="Resource" id="FIM_c_res3"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+operador = 4
+valor = 3.0
+
+[sub_resource type="Resource" id="FIM_c_cas2"]
+script = ExtResource("4_cond")
+variavel = "missao01_casamento"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="FIM_c_res2"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+valor = 2.0
+
+[sub_resource type="Resource" id="FIM_if_res3"]
+script = ExtResource("F_if")
+condicao = SubResource("FIM_c_res3")
+
+[sub_resource type="Resource" id="FIM_if_cas2"]
+script = ExtResource("F_if")
+condicao = SubResource("FIM_c_cas2")
+
+[sub_resource type="Resource" id="FIM_if_res2"]
+script = ExtResource("F_if")
+condicao = SubResource("FIM_c_res2")
+
+[sub_resource type="Resource" id="FIM_else1"]
+script = ExtResource("F_else")
+
+[sub_resource type="Resource" id="FIM_else2"]
+script = ExtResource("F_else")
+
+[sub_resource type="Resource" id="FIM_end1"]
+script = ExtResource("F_end")
+
+[sub_resource type="Resource" id="FIM_end2"]
+script = ExtResource("F_end")
+
+[sub_resource type="Resource" id="FIM_end3"]
+script = ExtResource("F_end")
+
+[sub_resource type="Resource" id="FIM_dica"]
+script = ExtResource("8_rjpy5")
+personagem = ExtResource("7_mssvv")
+face = "pensando"
+texto = "[pensamento]E o casamento? Deve estar acontecendo agora, lá na cidade."
+
 [sub_resource type="Resource" id="P_cena"]
 script = ExtResource("2_pg")
 condicoes = Array[ExtResource("4_cond")]([SubResource("C_veu1"), SubResource("C_sem_guardas")])
 gatilho = 2
-comandos = Array[ExtResource("3_cmd")]([SubResource("V_trava"), SubResource("Resource_ouiik"), SubResource("Resource_8iijf"), SubResource("V_esp0"), SubResource("V_anda"), SubResource("V_esp_porta"), SubResource("V_pula"), SubResource("V_var"), SubResource("V_esp_aparece"), SubResource("V_voa"), SubResource("V_magia2"), SubResource("V_esp1"), SubResource("V_destrava")])
+comandos = Array[ExtResource("3_cmd")]([SubResource("V_trava"), SubResource("Resource_ouiik"), SubResource("Resource_8iijf"), SubResource("V_esp0"), SubResource("V_anda"), SubResource("V_esp_porta"), SubResource("V_pula"), SubResource("V_var"), SubResource("V_esp_aparece"), SubResource("V_voa"), SubResource("V_magia2"), SubResource("V_esp1"), SubResource("FIM_if_res3"), SubResource("FIM_msg"), SubResource("FIM_esp"), SubResource("FIM_fade_sai"), SubResource("FIM_leg"), SubResource("FIM_fade_entra"), SubResource("FIM_else1"), SubResource("FIM_if_cas2"), SubResource("FIM_msg"), SubResource("FIM_esp"), SubResource("FIM_fade_sai"), SubResource("FIM_leg"), SubResource("FIM_fade_entra"), SubResource("FIM_else2"), SubResource("FIM_if_res2"), SubResource("FIM_dica"), SubResource("FIM_end1"), SubResource("FIM_end2"), SubResource("FIM_end3"), SubResource("V_destrava")])
 
 [sub_resource type="Resource" id="PCor_brilho0"]
 script = ExtResource("8_efeito")

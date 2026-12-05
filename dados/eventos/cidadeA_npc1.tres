@@ -138,7 +138,73 @@ rota_velocidade = 70.0
 rota_raio = 90.0
 comandos = Array[ExtResource("2_cmd")]([SubResource("M_2_0"), SubResource("M_2_1"), SubResource("M_2_2"), SubResource("Y_1"), SubResource("Y_2")])
 
+[sub_resource type="Resource" id="CP_0_0"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+valor = 1.0
+
+[sub_resource type="Resource" id="CP_0_1"]
+script = ExtResource("4_cond")
+variavel = "missao01_casamento"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="MP_0_0"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "A senhora foi no casamento! Eu vi a senhora lá dentro."
+
+[sub_resource type="Resource" id="MP_0_1"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "Ganhei dois doces de mel."
+
+[sub_resource type="Resource" id="PagPos_0"]
+script = ExtResource("1_pag")
+condicoes = Array[ExtResource("4_cond")]([SubResource("CP_0_0"), SubResource("CP_0_1")])
+sprite_frames = ExtResource("7_anim")
+movimento = 1
+rota = Array[ExtResource("5_passo")]([SubResource("P_0"), SubResource("P_1"), SubResource("P_2"), SubResource("P_3")])
+rota_velocidade = 70.0
+rota_raio = 90.0
+comandos = Array[ExtResource("2_cmd")]([SubResource("MP_0_0"), SubResource("MP_0_1")])
+
+[sub_resource type="Resource" id="CP_1_0"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+valor = 2.0
+
+[sub_resource type="Resource" id="CP_1_1"]
+script = ExtResource("4_cond")
+variavel = "missao01_casamento"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="MP_1_0"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "Teve casamento, mas a porta da igreja ficou fechada."
+
+[sub_resource type="Resource" id="MP_1_1"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "A princesa saiu tão quietinha... parecia uma boneca."
+
+[sub_resource type="Resource" id="PagPos_1"]
+script = ExtResource("1_pag")
+condicoes = Array[ExtResource("4_cond")]([SubResource("CP_1_0"), SubResource("CP_1_1")])
+sprite_frames = ExtResource("7_anim")
+movimento = 1
+rota = Array[ExtResource("5_passo")]([SubResource("P_0"), SubResource("P_1"), SubResource("P_2"), SubResource("P_3")])
+rota_velocidade = 70.0
+rota_raio = 90.0
+comandos = Array[ExtResource("2_cmd")]([SubResource("MP_1_0"), SubResource("MP_1_1")])
+
 [resource]
 script = ExtResource("6_ev")
 id = "cidadeA_npc1"
-paginas = Array[ExtResource("1_pag")]([SubResource("Pag_0"), SubResource("Pag_1"), SubResource("Pag_2")])
+paginas = Array[ExtResource("1_pag")]([SubResource("Pag_0"), SubResource("Pag_1"), SubResource("Pag_2"), SubResource("PagPos_0"), SubResource("PagPos_1")])

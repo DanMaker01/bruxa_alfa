@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="Ix17"]
 [ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="Ix18"]
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="Ix19"]
+[ext_resource type="Script" uid="uid://7c1614u5xl4b" path="res://src/dados/comandos/cmd_fade.gd" id="Fx_fade"]
+[ext_resource type="Script" uid="uid://c8c7nvlca7oyd" path="res://src/dados/comandos/cmd_legenda.gd" id="Fx_leg"]
 
 [sub_resource type="Resource" id="I_56"]
 script = ExtResource("Ix18")
@@ -223,11 +225,48 @@ variavel = "missao01_casamento"
 operador = 5
 valor = 1.0
 
+[sub_resource type="Resource" id="FIM_cond"]
+script = ExtResource("Ix0")
+variavel = "missao01_veu"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="FIM_if"]
+script = ExtResource("Ix13")
+condicao = SubResource("FIM_cond")
+
+[sub_resource type="Resource" id="FIM_msg"]
+script = ExtResource("Ix7")
+personagem = ExtResource("Ix9")
+face = "pensando"
+texto = "[pensamento]E o véu já está na porta de casa. Agora sim, posso ir aonde quiser."
+
+[sub_resource type="Resource" id="FIM_esp"]
+script = ExtResource("Ix2")
+segundos = 0.6
+
+[sub_resource type="Resource" id="FIM_fade_sai"]
+script = ExtResource("Fx_fade")
+tempo = 1.0
+
+[sub_resource type="Resource" id="FIM_leg"]
+script = ExtResource("Fx_leg")
+texto = "Fim do Capítulo 1"
+segundos = 3.0
+
+[sub_resource type="Resource" id="FIM_fade_entra"]
+script = ExtResource("Fx_fade")
+tipo = 1
+tempo = 1.0
+
+[sub_resource type="Resource" id="FIM_end"]
+script = ExtResource("Ix14")
+
 [sub_resource type="Resource" id="I_59"]
 script = ExtResource("Ix18")
 condicoes = Array[ExtResource("Ix0")]([SubResource("I_57"), SubResource("I_58")])
 gatilho = 1
-comandos = Array[ExtResource("Ix17")]([SubResource("Resource_8edrb"), SubResource("I_2"), SubResource("I_3"), SubResource("I_4"), SubResource("I_5"), SubResource("I_8"), SubResource("I_11"), SubResource("I_12"), SubResource("I_13"), SubResource("I_14"), SubResource("I_15"), SubResource("I_16"), SubResource("I_17"), SubResource("I_18"), SubResource("I_19"), SubResource("I_22"), SubResource("I_23"), SubResource("I_24"), SubResource("I_25"), SubResource("I_26"), SubResource("I_27"), SubResource("I_28"), SubResource("I_29"), SubResource("I_30"), SubResource("I_31"), SubResource("I_32"), SubResource("I_35"), SubResource("I_38"), SubResource("I_41"), SubResource("I_44"), SubResource("I_45"), SubResource("I_47"), SubResource("Z_1"), SubResource("I_48"), SubResource("I_49"), SubResource("I_50"), SubResource("I_51"), SubResource("I_52"), SubResource("I_54"), SubResource("I_55")])
+comandos = Array[ExtResource("Ix17")]([SubResource("Resource_8edrb"), SubResource("I_2"), SubResource("I_3"), SubResource("I_4"), SubResource("I_5"), SubResource("I_8"), SubResource("I_11"), SubResource("I_12"), SubResource("I_13"), SubResource("I_14"), SubResource("I_15"), SubResource("I_16"), SubResource("I_17"), SubResource("I_18"), SubResource("I_19"), SubResource("I_22"), SubResource("I_23"), SubResource("I_24"), SubResource("I_25"), SubResource("I_26"), SubResource("I_27"), SubResource("I_28"), SubResource("I_29"), SubResource("I_30"), SubResource("I_31"), SubResource("I_32"), SubResource("I_35"), SubResource("I_38"), SubResource("I_41"), SubResource("I_44"), SubResource("I_45"), SubResource("I_47"), SubResource("Z_1"), SubResource("I_48"), SubResource("I_49"), SubResource("I_50"), SubResource("I_51"), SubResource("I_52"), SubResource("FIM_if"), SubResource("FIM_msg"), SubResource("FIM_esp"), SubResource("FIM_fade_sai"), SubResource("FIM_leg"), SubResource("FIM_fade_entra"), SubResource("FIM_end"), SubResource("I_54"), SubResource("I_55")])
 
 [resource]
 script = ExtResource("Ix19")

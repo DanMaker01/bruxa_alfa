@@ -336,9 +336,26 @@ func chamar_evento(evento: EventoData, pai: EventInstance) -> EventInstance:
 ## true enquanto a bruxa usa um item em si (o efeito mágico): o player não anda.
 var _usando_item: bool = false
 
+## A bruxa pode usar um item agora? Não no meio de cena: bruxa travada, diálogo na tela,
+## tela escura (fade/teleporte) ou outro item ainda fazendo efeito (ex.: Retorno voltando).
+func pode_usar_item() -> bool:
+	if _usando_item or is_dialog_active:
+		return false
+	if game_manager:
+		if game_manager.has_method("is_player_locked") and game_manager.is_player_locked():
+			return false
+		if game_manager.has_method("tela_em_fade") and game_manager.tela_em_fade():
+			return false
+	for e in running_events:
+		if e and not e.finished and str(e.name).begins_with("item_"):
+			return false
+	return true
+
 func usar_item(id: String, personalidade: String = "bruxa") -> bool:
 	var item: ItemData = database.get_item(id) if database else null
 	if item == null or game_temp == null or not game_temp.has_item(id):
+		return false
+	if not pode_usar_item():
 		return false
 	# usando qualquer poção em si: a bruxa para e não anda até o efeito mágico acabar
 	_usando_item = true

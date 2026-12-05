@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="6_ev"]
 [ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc3.tres" id="7_anim"]
 [ext_resource type="Resource" path="res://dados/falantes/morador.tres" id="9_npc"]
+[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="8_bruxa"]
 
 [sub_resource type="Resource" id="M_0_0"]
 script = ExtResource("3_msg")
@@ -108,7 +109,64 @@ condicoes = Array[ExtResource("4_cond")]([SubResource("C_3_0")])
 sprite_frames = ExtResource("7_anim")
 comandos = Array[ExtResource("2_cmd")]([SubResource("M_3_0"), SubResource("M_3_1"), SubResource("Y_1")])
 
+[sub_resource type="Resource" id="CP_0_0"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+valor = 1.0
+
+[sub_resource type="Resource" id="CP_0_1"]
+script = ExtResource("4_cond")
+variavel = "missao01_casamento"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="MP_0_0"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "O Rei convidou a bruxa e ela foi mesmo. A cidade inteira está falando."
+
+[sub_resource type="Resource" id="MP_0_1"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "Antes queriam queimar, agora a senhora é convidada de honra."
+
+[sub_resource type="Resource" id="PagPos_0"]
+script = ExtResource("1_pag")
+condicoes = Array[ExtResource("4_cond")]([SubResource("CP_0_0"), SubResource("CP_0_1")])
+sprite_frames = ExtResource("7_anim")
+comandos = Array[ExtResource("2_cmd")]([SubResource("MP_0_0"), SubResource("MP_0_1")])
+
+[sub_resource type="Resource" id="CP_1_0"]
+script = ExtResource("4_cond")
+variavel = "missao01_resultado"
+valor = 2.0
+
+[sub_resource type="Resource" id="CP_1_1"]
+script = ExtResource("4_cond")
+variavel = "missao01_casamento"
+operador = 4
+valor = 2.0
+
+[sub_resource type="Resource" id="MP_1_0"]
+script = ExtResource("3_msg")
+personagem = ExtResource("9_npc")
+posicao = 100.0
+texto = "Dizem que o casamento foi bonito. Mas a bruxa não foi convidada, foi?"
+
+[sub_resource type="Resource" id="MP_1_1"]
+script = ExtResource("3_msg")
+personagem = ExtResource("8_bruxa")
+texto = "Hunf."
+
+[sub_resource type="Resource" id="PagPos_1"]
+script = ExtResource("1_pag")
+condicoes = Array[ExtResource("4_cond")]([SubResource("CP_1_0"), SubResource("CP_1_1")])
+sprite_frames = ExtResource("7_anim")
+comandos = Array[ExtResource("2_cmd")]([SubResource("MP_1_0"), SubResource("MP_1_1")])
+
 [resource]
 script = ExtResource("6_ev")
 id = "cidadeA_npc3"
-paginas = Array[ExtResource("1_pag")]([SubResource("Pag_0"), SubResource("Pag_1"), SubResource("Pag_2"), SubResource("Pag_3")])
+paginas = Array[ExtResource("1_pag")]([SubResource("Pag_0"), SubResource("Pag_1"), SubResource("Pag_2"), SubResource("Pag_3"), SubResource("PagPos_0"), SubResource("PagPos_1")])

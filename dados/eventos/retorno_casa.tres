@@ -176,9 +176,26 @@ script = ExtResource("10_end")
 [sub_resource type="Resource" id="S_end_cas"]
 script = ExtResource("10_end")
 
+[sub_resource type="Resource" id="C_cas2"]
+script = ExtResource("6_ns1jd")
+variavel = "missao01_casamento"
+valor = 2.0
+
+[sub_resource type="Resource" id="T_if_cas2"]
+script = ExtResource("9_if")
+condicao = SubResource("C_cas2")
+
+[sub_resource type="Resource" id="T_var_cas3"]
+script = ExtResource("11_var")
+variavel = "missao01_casamento"
+valor = 3.0
+
+[sub_resource type="Resource" id="T_end_cas2"]
+script = ExtResource("10_end")
+
 [sub_resource type="Resource" id="P_1"]
 script = ExtResource("1_pag")
-comandos = Array[ExtResource("2_cmd")]([SubResource("R_efeito_sai"), SubResource("R_esp_sumir"), SubResource("R_sumir"), SubResource("R_esp_sumida"), SubResource("R_fade_sai"), SubResource("R_tele"), SubResource("R_esp"), SubResource("R_if_cas"), SubResource("R_if_r2"), SubResource("R_var_cas"), SubResource("R_legenda"), SubResource("R_end_r2"), SubResource("R_end_cas"), SubResource("R_fade_entra"), SubResource("R_efeito_chega"), SubResource("R_esp_aparecer"), SubResource("R_aparecer"), SubResource("R_esp_fim"), SubResource("S_if_cas"), SubResource("S_if_r1"), SubResource("S_travar"), SubResource("S_msg1"), SubResource("S_msg2"), SubResource("S_esp1"), SubResource("S_fade_sai"), SubResource("S_var"), SubResource("S_tele"), SubResource("S_esp2"), SubResource("S_legenda"), SubResource("S_fade_entra"), SubResource("S_chamar"), SubResource("S_destravar"), SubResource("S_end_r1"), SubResource("S_end_cas")])
+comandos = Array[ExtResource("2_cmd")]([SubResource("R_efeito_sai"), SubResource("R_esp_sumir"), SubResource("R_sumir"), SubResource("R_esp_sumida"), SubResource("R_fade_sai"), SubResource("R_tele"), SubResource("R_esp"), SubResource("T_if_cas2"), SubResource("T_var_cas3"), SubResource("T_end_cas2"), SubResource("R_if_cas"), SubResource("R_if_r2"), SubResource("R_var_cas"), SubResource("R_legenda"), SubResource("R_end_r2"), SubResource("R_end_cas"), SubResource("R_fade_entra"), SubResource("R_efeito_chega"), SubResource("R_esp_aparecer"), SubResource("R_aparecer"), SubResource("R_esp_fim"), SubResource("S_if_cas"), SubResource("S_if_r1"), SubResource("S_travar"), SubResource("S_msg1"), SubResource("S_msg2"), SubResource("S_esp1"), SubResource("S_fade_sai"), SubResource("S_var"), SubResource("S_tele"), SubResource("S_esp2"), SubResource("S_legenda"), SubResource("S_fade_entra"), SubResource("S_chamar"), SubResource("S_destravar"), SubResource("S_end_r1"), SubResource("S_end_cas")])
 
 [resource]
 script = ExtResource("6_ev")
