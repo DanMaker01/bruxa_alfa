@@ -16,7 +16,7 @@ MAPA: https://miro.com/app/board/uXjVHHRQsyM=/
 ||	[ ] A fazer		||
 ||	[.] Em progresso	||
 ||	[?] Testar		||
-||	[!] Finalizado		||
+||	[x] Finalizado		||
   ==============================
 
 Terminar até o Cap. 1 (1)
@@ -42,7 +42,7 @@ Terminar até o Cap. 1 (1)
 		[ ] Mercador Pai
 		[ ] Mercador Filho
 			[ ] introvertido
-			[ ] extrovertido		
+			[ ] extrovertido
 		[ ] Velha
 		[ ] Ladrão
 		[ ] Guarda Masmorra
@@ -76,15 +76,43 @@ Terminar até o Cap. 1 (1)
 			[ ] parado
 		[ ] Padre			(105x200)
 			[ ] parado
+		[ ] Convidado1		(105x200)	(assets/eventos/convidado1/)
+		[ ] Convidado2		(105x200)	(assets/eventos/convidado2/)
+		[ ] Convidado3		(105x200)	(assets/eventos/convidado3/)
+		[ ] Velha			(105x200)	(assets/eventos/velha/velha.png)
+		[ ] Menino preso	(105x145)	(assets/eventos/menino_preso/menino_preso.png)
+		[ ] Guarda masmorra	(105x200)	(assets/eventos/guarda_masmorra/guarda_masmorra.png)
+		[ ] Sapo	(assets/eventos/sapo/)		
+			[ ] parado1
+			[ ] parado2
+			[ ] pulo
+		[ ] Borboleta		(2 quadros)	(assets/eventos/borboleta/)
+		[ ] Coletáveis
+			[ ] cogumelo			(assets/eventos/cogumelo/)
+			[ ] erva				(assets/eventos/erva/)
+			[ ] flor-de-farra		(assets/eventos/e_flor/)
+			[ ] musgo-do-recato		(assets/eventos/e_musgo/)
+			[ ] raiz-de-devaneio	(falta; hoje usa a erva)
+			[ ] cogumelo-pálido		(falta; hoje usa o cogumelo)
 		[ ] Portas
 			[ ] porta padrão (90x180)
 			[ ] porta bruxa
-			[ ] portão castelo
+			[ ] portão castelo (maior)
 		[ ] Objetos
 			[ ] Livro de Receitas (69x69)
+			[x] Caldeirão da casa
+			[x] Casa da cidade
+			[x] Casa da bruxa
 			[ ] ...
+			
+	[ ] Menus
+		[ ] Livro (páginas, capa e verso)
+		[ ] Estilo dos menus em geral
+		[ ] Carta
+		[ ] ...
 
 	[ ] Cenários (largura variada, altura: 640px)
+		(bruxa_in, cidade_in01, in02, in03, castelo_in01 e in02: o fundo fica na camada de parallax "Frente+", que anda mais devagar; para não abrir buraco na ponta direita ele está esticado 1,18x na largura. Para usar em 1,0x, desenhe o fundo com a largura já esticada: 1100 -> 1296, 1600 -> 1885, 2500 -> 2945.)
 		[ ] floresta		(6000x640)
 		[ ] bruxa_in		(1280x640)
 		[ ] bruxa_out1		(1280x640)
@@ -94,15 +122,17 @@ Terminar até o Cap. 1 (1)
 		[ ] cidade			(4000x640)
 		[ ] cidade_in01		(1280x640)
 		[ ] cidade_in02		(1280x640)
-		[ ] cidade_in03		(2000x640)
+		[ ] cidade_in03		(1600x640)
 		[ ] estrada_a		(2000x640)
 		[ ] ponte			(2000x640)
 		[ ] castelo			(3000x640)
 		[ ] castelo_in01	(2500x640)
 		[ ] castelo_in02	(1280x640)
 		[ ] castelo_in03	(1280x640)
+		[ ] castelo_in04	(3500x640)	(masmorra)
 		[ ] estrada_b		(2000x640)
 		[ ] Fundo menu inicial (640x960) (ou uma img em loop)
+
 
 [ ]	Audio 100%
 	[ ] BGM:
@@ -161,7 +191,7 @@ Terminar até o Cap. 1 (1)
 					preciso testar com matrizes com pequenos números fora das diagonais também, para ver o cenário amplo.
 			
 [ ] Livro de Receitas:
-	[!] Ao criar uma poção desconhecida ele pede para dar o nome. O nome vai para a receita e para a poção criada, e fica armazenada. se o jogador criar outra semelhante o nome já virá automaticamente.
+	[x] Ao criar uma poção desconhecida ele pede para dar o nome. O nome vai para a receita e para a poção criada, e fica armazenada. se o jogador criar outra semelhante o nome já virá automaticamente.
 		[?] Já funciona: sai como "Poção desconhecida" e o nome é dado no livro (ao passar o rascunho a limpo); 
 		vai para a receita, o item e o catálogo do jogador (salvo), e as próximas parecidas já vêm com o nome.
 		TESTAR: fazer uma poção desconhecida e:
@@ -304,7 +334,7 @@ Terminar até o Cap. 1 (1)
 				Poções proibidas: as que têm algum autovalor 0 (2^5 − 1 = 31 combinações de traços zerados). Ainda sem nome. (feito: 31 no catálogo como "Poção Proibida (sem O, C...)", nomes provisórios)
 
 
-[!] Diálogos 100%
+[x] Diálogos 100%
 
 
 [ ] História/Roteiro
@@ -348,9 +378,9 @@ Terminar até o Cap. 1 (1)
 			[ ] problema
 			[ ] objetivo
 			[ ] plano
-			[!] sumiu na floresta, enganou o rei? combinou com princesa?
-			[!] pediu para a bruxa ajudar a princesa
-			[!] casamento
+			[x] sumiu na floresta, enganou o rei? combinou com princesa?
+			[x] pediu para a bruxa ajudar a princesa
+			[x] casamento
 	[ ] Quest Bosque Goblin
 		[ ] (ainda não tem nada fixo, mas pode ser um ser mágico que vive no bosque)
 
@@ -358,7 +388,7 @@ Terminar até o Cap. 1 (1)
 		[ ] Inventário de cada, personalidade de cada?
 		[ ] Comprar e Vender? 
 			[?] 2 inventários e você pode trocar/negociar?
-				[!] Feito (1ª versão, para testar): MenuLoja (src/ui/menu_loja.gd) + comando CmdLoja. 
+				[x] Feito (1ª versão, para testar): MenuLoja (src/ui/menu_loja.gd) + comando CmdLoja. 
 				Dois inventários e uma mesa: tocar no item leva 1 para a mesa, tocar na mesa devolve. 
 				Ouro é campo separado (−10 −1 +1 +10). 
 				Valor para o mercador = valor_base · qtd_base / (qtd_base + qtd que ele tem) (ItemData, grupo Comércio; padrão 10 e 5). 

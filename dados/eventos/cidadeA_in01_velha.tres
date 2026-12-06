@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
 [ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E6"]
 [ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E7"]
-[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc2.tres" id="E8"]
+[ext_resource type="SpriteFrames" path="res://animacoes/velha.tres" id="E8"]
 [ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E9"]
 [ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E10"]
 

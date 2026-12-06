@@ -1,12 +1,14 @@
-[gd_resource type="Resource" script_class="EventoData" format=3]
+[gd_resource type="Resource" script_class="EventoData" format=3 uid="uid://dg22kv2p6ybkt"]
 
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E0"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E1"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="E2"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_preparo.gd" id="E3"]
-[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E4"]
-[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E5"]
-[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E6"]
+[ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="7_ku063"]
+[ext_resource type="Script" uid="uid://bx76ojik0lpci" path="res://src/dados/passo_rota.gd" id="8_7jsh4"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="E0"]
+[ext_resource type="Script" uid="uid://btdlgkphiqan1" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E1"]
+[ext_resource type="Script" uid="uid://crwb7mjauibuo" path="res://src/dados/comandos/cmd_label.gd" id="E2"]
+[ext_resource type="Script" uid="uid://bqhd785i1urnr" path="res://src/dados/comandos/cmd_preparo.gd" id="E3"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="E4"]
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="E5"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="E6"]
 
 [sub_resource type="Resource" id="N_1"]
 script = ExtResource("E1")

@@ -1,32 +1,32 @@
-[gd_resource type="Resource" script_class="EventoData" format=3]
+[gd_resource type="Resource" script_class="EventoData" format=3 uid="uid://xs4j7eicb8ud"]
 
-[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Script" uid="uid://bx76ojik0lpci" path="res://src/dados/passo_rota.gd" id="21_10y4x"]
+[ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
 [ext_resource type="Resource" path="res://dados/falantes/menino.tres" id="E2"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E4"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E5"]
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E6"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E7"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="E8"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_colher_spawn.gd" id="E9"]
-[ext_resource type="Resource" path="res://dados/itens/cogumelo_brilhante.tres" id="E10"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_item.gd" id="E11"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E12"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_direcao.gd" id="E13"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_esperar.gd" id="E14"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_goto.gd" id="E15"]
+[ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
+[ext_resource type="Script" uid="uid://c7yn4ka3ae65v" path="res://src/dados/comandos/cmd_variavel.gd" id="E4"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="E5"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="E6"]
+[ext_resource type="Script" uid="uid://btdlgkphiqan1" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E7"]
+[ext_resource type="Script" uid="uid://crwb7mjauibuo" path="res://src/dados/comandos/cmd_label.gd" id="E8"]
+[ext_resource type="Script" uid="uid://do32tb4obc6er" path="res://src/dados/comandos/cmd_colher_spawn.gd" id="E9"]
+[ext_resource type="Resource" uid="uid://doj2ouv5pbxo1" path="res://dados/itens/cogumelo_brilhante.tres" id="E10"]
+[ext_resource type="Script" uid="uid://bg82uh5klkyf6" path="res://src/dados/comandos/cmd_item.gd" id="E11"]
+[ext_resource type="Script" uid="uid://b2vy54pculhyg" path="res://src/dados/comandos/cmd_else.gd" id="E12"]
+[ext_resource type="Script" uid="uid://cc12gv2ef2ya0" path="res://src/dados/comandos/cmd_direcao.gd" id="E13"]
+[ext_resource type="Script" uid="uid://dkw5y5gsrn515" path="res://src/dados/comandos/cmd_esperar.gd" id="E14"]
+[ext_resource type="Script" uid="uid://b3yty8028fcf2" path="res://src/dados/comandos/cmd_goto.gd" id="E15"]
 [ext_resource type="Resource" path="res://dados/itens/cogumelo_palido.tres" id="E16"]
 [ext_resource type="Resource" path="res://dados/itens/po_retorno.tres" id="E17"]
-[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc3.tres" id="E18"]
-[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E19"]
-[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E20"]
-[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E21"]
+[ext_resource type="SpriteFrames" path="res://animacoes/menino_preso.tres" id="E18"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="E19"]
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="E20"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="E21"]
 
 [sub_resource type="Resource" id="N_1"]
 script = ExtResource("E0")
 tipo = 6
-valor = 0.0
 
 [sub_resource type="Resource" id="N_2"]
 script = ExtResource("E1")
@@ -105,7 +105,6 @@ segundos = 0.4
 script = ExtResource("E13")
 alvo = 1
 evento = "castelo_in04_menino"
-direcao = 1
 
 [sub_resource type="Resource" id="N_19"]
 script = ExtResource("E14")
@@ -166,7 +165,6 @@ segundos = 0.4
 script = ExtResource("E13")
 alvo = 1
 evento = "castelo_in04_menino"
-direcao = 1
 
 [sub_resource type="Resource" id="N_33"]
 script = ExtResource("E14")
@@ -229,7 +227,6 @@ segundos = 0.4
 script = ExtResource("E13")
 alvo = 1
 evento = "castelo_in04_menino"
-direcao = 1
 
 [sub_resource type="Resource" id="N_47"]
 script = ExtResource("E14")
@@ -250,9 +247,9 @@ nome = "fim"
 [sub_resource type="Resource" id="N_51"]
 script = ExtResource("E20")
 sprite_frames = ExtResource("E18")
-comandos = Array[ExtResource("E19")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_9"), SubResource("N_10"), SubResource("N_12"), SubResource("N_13"), SubResource("N_14"), SubResource("N_15"), SubResource("N_16"), SubResource("N_17"), SubResource("N_18"), SubResource("N_19"), SubResource("N_20"), SubResource("N_21"), SubResource("N_22"), SubResource("N_23"), SubResource("N_24"), SubResource("N_26"), SubResource("N_27"), SubResource("N_28"), SubResource("N_29"), SubResource("N_30"), SubResource("N_31"), SubResource("N_32"), SubResource("N_33"), SubResource("N_34"), SubResource("N_35"), SubResource("N_36"), SubResource("N_37"), SubResource("N_39"), SubResource("N_40"), SubResource("N_41"), SubResource("N_42"), SubResource("N_43"), SubResource("N_44"), SubResource("N_45"), SubResource("N_46"), SubResource("N_47"), SubResource("N_48"), SubResource("N_49"), SubResource("N_50")])
 area_pos = Vector2(-48, 0)
 area_scale = Vector2(1.5, 1)
+comandos = Array[ExtResource("E19")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_5"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_9"), SubResource("N_10"), SubResource("N_12"), SubResource("N_13"), SubResource("N_14"), SubResource("N_15"), SubResource("N_16"), SubResource("N_17"), SubResource("N_18"), SubResource("N_19"), SubResource("N_20"), SubResource("N_21"), SubResource("N_22"), SubResource("N_23"), SubResource("N_24"), SubResource("N_26"), SubResource("N_27"), SubResource("N_28"), SubResource("N_29"), SubResource("N_30"), SubResource("N_31"), SubResource("N_32"), SubResource("N_33"), SubResource("N_34"), SubResource("N_35"), SubResource("N_36"), SubResource("N_37"), SubResource("N_39"), SubResource("N_40"), SubResource("N_41"), SubResource("N_42"), SubResource("N_43"), SubResource("N_44"), SubResource("N_45"), SubResource("N_46"), SubResource("N_47"), SubResource("N_48"), SubResource("N_49"), SubResource("N_50")])
 
 [sub_resource type="Resource" id="N_52"]
 script = ExtResource("E0")

@@ -1,22 +1,22 @@
-[gd_resource type="Resource" script_class="EventoData" format=3]
+[gd_resource type="Resource" script_class="EventoData" format=3 uid="uid://l3y4s18j6fd2"]
 
-[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Script" uid="uid://bx76ojik0lpci" path="res://src/dados/passo_rota.gd" id="11_1ui3r"]
+[ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
 [ext_resource type="Resource" path="res://dados/falantes/velha.tres" id="E2"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E4"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E6"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E7"]
-[ext_resource type="SpriteFrames" path="res://animacoes/cidade_npc2.tres" id="E8"]
-[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E9"]
-[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E10"]
-[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E11"]
+[ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="E4"]
+[ext_resource type="Script" uid="uid://c7yn4ka3ae65v" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
+[ext_resource type="Script" uid="uid://b2vy54pculhyg" path="res://src/dados/comandos/cmd_else.gd" id="E6"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="E7"]
+[ext_resource type="SpriteFrames" path="res://animacoes/velha.tres" id="E8"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="E9"]
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="E10"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="E11"]
 
 [sub_resource type="Resource" id="N_1"]
 script = ExtResource("E0")
 tipo = 6
-valor = 0.0
 
 [sub_resource type="Resource" id="N_2"]
 script = ExtResource("E1")

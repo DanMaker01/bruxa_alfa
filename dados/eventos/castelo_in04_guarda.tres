@@ -1,28 +1,29 @@
-[gd_resource type="Resource" script_class="EventoData" format=3]
+[gd_resource type="Resource" script_class="EventoData" format=3 uid="uid://bp1loxjsg6dyw"]
 
-[ext_resource type="Script" path="res://src/dados/condicao.gd" id="E0"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
+[ext_resource type="Script" uid="uid://bx76ojik0lpci" path="res://src/dados/passo_rota.gd" id="22_cafw1"]
+[ext_resource type="Script" uid="uid://baglqudsvyyrb" path="res://src/dados/condicao.gd" id="E0"]
+[ext_resource type="Script" uid="uid://cwdgcnn30o052" path="res://src/dados/comandos/cmd_if.gd" id="E1"]
 [ext_resource type="Resource" path="res://dados/falantes/guarda1.tres" id="E2"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_else.gd" id="E4"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_end.gd" id="E6"]
-[ext_resource type="Resource" path="res://dados/falantes/bruxa.tres" id="E7"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E8"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_label.gd" id="E9"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_aplicar_pocao.gd" id="E10"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_goto.gd" id="E11"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_esperar.gd" id="E12"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mostrar_efeito.gd" id="E13"]
+[ext_resource type="Script" uid="uid://8liac65hmnnq" path="res://src/dados/comandos/cmd_mostrar_msg.gd" id="E3"]
+[ext_resource type="Script" uid="uid://b2vy54pculhyg" path="res://src/dados/comandos/cmd_else.gd" id="E4"]
+[ext_resource type="Script" uid="uid://c7yn4ka3ae65v" path="res://src/dados/comandos/cmd_variavel.gd" id="E5"]
+[ext_resource type="Script" uid="uid://phmwdet0nd7d" path="res://src/dados/comandos/cmd_end.gd" id="E6"]
+[ext_resource type="Resource" uid="uid://ck5s2dlc4wcek" path="res://dados/falantes/bruxa.tres" id="E7"]
+[ext_resource type="Script" uid="uid://btdlgkphiqan1" path="res://src/dados/comandos/cmd_mostrar_opcoes.gd" id="E8"]
+[ext_resource type="Script" uid="uid://crwb7mjauibuo" path="res://src/dados/comandos/cmd_label.gd" id="E9"]
+[ext_resource type="Script" uid="uid://ukjmqwt8r7hg" path="res://src/dados/comandos/cmd_aplicar_pocao.gd" id="E10"]
+[ext_resource type="Script" uid="uid://b3yty8028fcf2" path="res://src/dados/comandos/cmd_goto.gd" id="E11"]
+[ext_resource type="Script" uid="uid://dkw5y5gsrn515" path="res://src/dados/comandos/cmd_esperar.gd" id="E12"]
+[ext_resource type="Script" uid="uid://7xxa8u611ha0" path="res://src/dados/comandos/cmd_mostrar_efeito.gd" id="E13"]
 [ext_resource type="Resource" path="res://dados/personalidades/guarda_masmorra.tres" id="E14"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_mudar_personalidade.gd" id="E15"]
+[ext_resource type="Script" uid="uid://dsim8o7hh3vcn" path="res://src/dados/comandos/cmd_mudar_personalidade.gd" id="E15"]
 [ext_resource type="Resource" path="res://dados/falantes/velha.tres" id="E16"]
 [ext_resource type="Resource" path="res://dados/falantes/menino.tres" id="E17"]
-[ext_resource type="Script" path="res://src/dados/comandos/cmd_fade.gd" id="E18"]
-[ext_resource type="SpriteFrames" path="res://animacoes/guarda01.tres" id="E19"]
-[ext_resource type="Script" path="res://src/dados/comandos/comando.gd" id="E20"]
-[ext_resource type="Script" path="res://src/dados/pagina_data.gd" id="E21"]
-[ext_resource type="Script" path="res://src/dados/evento_data.gd" id="E22"]
+[ext_resource type="Script" uid="uid://7c1614u5xl4b" path="res://src/dados/comandos/cmd_fade.gd" id="E18"]
+[ext_resource type="SpriteFrames" path="res://animacoes/guarda_masmorra.tres" id="E19"]
+[ext_resource type="Script" uid="uid://dysdgwfai7wbh" path="res://src/dados/comandos/comando.gd" id="E20"]
+[ext_resource type="Script" uid="uid://gdfc3xl4mcr4" path="res://src/dados/pagina_data.gd" id="E21"]
+[ext_resource type="Script" uid="uid://bfi0og56a4lak" path="res://src/dados/evento_data.gd" id="E22"]
 
 [sub_resource type="Resource" id="N_1"]
 script = ExtResource("E0")
@@ -45,7 +46,6 @@ script = ExtResource("E4")
 [sub_resource type="Resource" id="N_5"]
 script = ExtResource("E0")
 tipo = 6
-valor = 0.0
 
 [sub_resource type="Resource" id="N_6"]
 script = ExtResource("E1")
@@ -100,7 +100,6 @@ personagem = ExtResource("E2")
 [sub_resource type="Resource" id="N_16"]
 script = ExtResource("E0")
 variavel = "masmorra_aplicou"
-valor = 0.0
 
 [sub_resource type="Resource" id="N_17"]
 script = ExtResource("E1")
@@ -249,7 +248,7 @@ script = ExtResource("E0")
 tipo = 2
 variavel = "guarda_masmorra"
 operador = 4
-valor = 7.50
+valor = 7.5
 
 [sub_resource type="Resource" id="N_49"]
 script = ExtResource("E1")
@@ -341,7 +340,7 @@ tipo = 2
 variavel = "guarda_masmorra"
 traco = 1
 operador = 2
-valor = 5.20
+valor = 5.2
 
 [sub_resource type="Resource" id="N_68"]
 script = ExtResource("E1")
@@ -360,7 +359,7 @@ tipo = 2
 variavel = "guarda_masmorra"
 traco = 1
 operador = 5
-valor = 2.00
+valor = 2.0
 
 [sub_resource type="Resource" id="N_72"]
 script = ExtResource("E1")
@@ -371,7 +370,7 @@ script = ExtResource("E0")
 tipo = 2
 variavel = "guarda_masmorra"
 operador = 4
-valor = 5.00
+valor = 5.0
 
 [sub_resource type="Resource" id="N_74"]
 script = ExtResource("E1")
@@ -430,7 +429,7 @@ script = ExtResource("E0")
 tipo = 2
 variavel = "guarda_masmorra"
 operador = 4
-valor = 5.00
+valor = 5.0
 
 [sub_resource type="Resource" id="N_87"]
 script = ExtResource("E1")
@@ -642,10 +641,10 @@ nome = "fim"
 
 [sub_resource type="Resource" id="N_131"]
 script = ExtResource("E21")
-area_pos = Vector2(30, 0)
-area_scale = Vector2(1.57, 1)
 passavel = false
 sprite_frames = ExtResource("E19")
+area_pos = Vector2(30, 0)
+area_scale = Vector2(1.57, 1)
 comandos = Array[ExtResource("E20")]([SubResource("N_2"), SubResource("N_3"), SubResource("N_4"), SubResource("N_6"), SubResource("N_7"), SubResource("N_8"), SubResource("N_9"), SubResource("N_10"), SubResource("N_11"), SubResource("N_12"), SubResource("N_13"), SubResource("N_14"), SubResource("N_15"), SubResource("N_17"), SubResource("N_18"), SubResource("N_19"), SubResource("N_20"), SubResource("N_21"), SubResource("N_23"), SubResource("N_24"), SubResource("N_25"), SubResource("N_26"), SubResource("N_27"), SubResource("N_29"), SubResource("N_30"), SubResource("N_31"), SubResource("N_32"), SubResource("N_33"), SubResource("N_34"), SubResource("N_35"), SubResource("N_37"), SubResource("N_38"), SubResource("N_40"), SubResource("N_41"), SubResource("N_42"), SubResource("N_43"), SubResource("N_44"), SubResource("N_45"), SubResource("N_46"), SubResource("N_47"), SubResource("N_49"), SubResource("N_50"), SubResource("N_51"), SubResource("N_52"), SubResource("N_53"), SubResource("N_54"), SubResource("N_56"), SubResource("N_57"), SubResource("N_58"), SubResource("N_60"), SubResource("N_61"), SubResource("N_62"), SubResource("N_64"), SubResource("N_65"), SubResource("N_66"), SubResource("N_68"), SubResource("N_69"), SubResource("N_70"), SubResource("N_72"), SubResource("N_74"), SubResource("N_75"), SubResource("N_76"), SubResource("N_77"), SubResource("N_78"), SubResource("N_79"), SubResource("N_80"), SubResource("N_81"), SubResource("N_82"), SubResource("N_83"), SubResource("N_84"), SubResource("N_85"), SubResource("N_87"), SubResource("N_88"), SubResource("N_89"), SubResource("N_90"), SubResource("N_91"), SubResource("N_92"), SubResource("N_93"), SubResource("N_95"), SubResource("N_96"), SubResource("N_97"), SubResource("N_98"), SubResource("N_99"), SubResource("N_100"), SubResource("N_101"), SubResource("N_102"), SubResource("N_103"), SubResource("N_104"), SubResource("N_105"), SubResource("N_106"), SubResource("N_107"), SubResource("N_108"), SubResource("N_109"), SubResource("N_110"), SubResource("N_111"), SubResource("N_112"), SubResource("N_113"), SubResource("N_114"), SubResource("N_115"), SubResource("N_116"), SubResource("N_117"), SubResource("N_118"), SubResource("N_119"), SubResource("N_120"), SubResource("N_121"), SubResource("N_122"), SubResource("N_123"), SubResource("N_125"), SubResource("N_126"), SubResource("N_127"), SubResource("N_128"), SubResource("N_129"), SubResource("N_130")])
 
 [sub_resource type="Resource" id="N_132"]
@@ -661,9 +660,9 @@ valor = 1.0
 [sub_resource type="Resource" id="N_134"]
 script = ExtResource("E21")
 condicoes = Array[ExtResource("E0")]([SubResource("N_133")])
+sprite_frames = ExtResource("E19")
 area_pos = Vector2(30, 0)
 area_scale = Vector2(1.57, 1)
-sprite_frames = ExtResource("E19")
 comandos = Array[ExtResource("E20")]([SubResource("N_132")])
 
 [sub_resource type="Resource" id="N_135"]
@@ -679,9 +678,9 @@ valor = 2.0
 [sub_resource type="Resource" id="N_137"]
 script = ExtResource("E21")
 condicoes = Array[ExtResource("E0")]([SubResource("N_136")])
+sprite_frames = ExtResource("E19")
 area_pos = Vector2(30, 0)
 area_scale = Vector2(1.57, 1)
-sprite_frames = ExtResource("E19")
 comandos = Array[ExtResource("E20")]([SubResource("N_135")])
 
 [sub_resource type="Resource" id="N_138"]
