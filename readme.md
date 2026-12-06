@@ -12,16 +12,16 @@ MAPA: https://miro.com/app/board/uXjVHHRQsyM=/
 
 ```
   ==============================
-||		LEGENDA:	||
-||	[ ] A fazer		||
-||	[.] Em progresso	||
-||	[?] Testar		||
-||	[x] Finalizado		||
+||			LEGENDA:			||
+||		[ ] A fazer				||
+||		[.] Em progresso		||
+||		[?] Testar				||
+||		[x] Finalizado			||
   ==============================
 
 Terminar até o Cap. 1 (1)
 
-[ ] Arte Visual 100% 	(arquivos .png estão na pasta /assets/)
+[ ] Arte Visual 100% 	(arquivos .png na pasta /assets/)
 
 	[ ] Faces	(422x908 hoje, porém a parte de baixo fica escondida atrás da caixa de diálogo. pode mudar para 420x740 ou outro tamanho)
 		[ ] Bruxa
@@ -82,7 +82,7 @@ Terminar até o Cap. 1 (1)
 		[ ] Velha			(105x200)	(assets/eventos/velha/velha.png)
 		[ ] Menino preso	(105x145)	(assets/eventos/menino_preso/menino_preso.png)
 		[ ] Guarda masmorra	(105x200)	(assets/eventos/guarda_masmorra/guarda_masmorra.png)
-		[ ] Sapo	(assets/eventos/sapo/)		
+		[ ] Sapo	(assets/eventos/sapo/)	
 			[ ] parado1
 			[ ] parado2
 			[ ] pulo
@@ -103,8 +103,7 @@ Terminar até o Cap. 1 (1)
 			[x] Caldeirão da casa
 			[x] Casa da cidade
 			[x] Casa da bruxa
-			[ ] ...
-			
+		
 	[ ] Menus
 		[ ] Livro (páginas, capa e verso)
 		[ ] Estilo dos menus em geral
@@ -189,7 +188,7 @@ Terminar até o Cap. 1 (1)
 				[?] Decidido: aceito como dose (cada ingrediente vale ~k·a; mal cozido = dose menor). O aproveitamento mínimo do efeito continua segurando.
 					QUESTÃO: para matrizes não comutativas isso de ~k*a cai por terra.
 					preciso testar com matrizes com pequenos números fora das diagonais também, para ver o cenário amplo.
-			
+		
 [ ] Livro de Receitas:
 	[x] Ao criar uma poção desconhecida ele pede para dar o nome. O nome vai para a receita e para a poção criada, e fica armazenada. se o jogador criar outra semelhante o nome já virá automaticamente.
 		[?] Já funciona: sai como "Poção desconhecida" e o nome é dado no livro (ao passar o rascunho a limpo); 
@@ -396,7 +395,7 @@ Terminar até o Cap. 1 (1)
 				Estoque e ouro dele ficam salvos (variável loja_<id>). 
 				layout: Balança (a mesa pende para o lado que vale mais, valor real sem a margem) 
 				negociação: Pechincha (se faltar, ele pede mais ouro; 3 recusas e desiste por hoje). 
-				
+			
 
 [ ] Personagens
 	[ ] Fazer uma ficha de personagem, script de programa/ferramenta pra editar o database no geral?
@@ -454,7 +453,7 @@ Terminar até o Cap. 1 (1)
 		Transitions ?
 		Windowskins (janelas, etc) assets/ui
 	[ ] Debug e ferramentas
-	
+
 [ ] Botão de Carregar deve ficar off se não houver nenhum save
 [ ] Botão de menu de pause deve sumir em todo diálogo
 
@@ -473,5 +472,4 @@ Possíveis expansões (futuras)
 [ ]	Sistema de fama
 [ ]	Sistema de compra/venda
 [ ]	Sistema de mercado/valor dinâmico
-
 ```
